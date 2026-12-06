@@ -3,7 +3,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20262169.svg)](https://doi.org/10.5281/zenodo.20262169)
 
-Maintained by [Rui Sun](https://threesr.github.io/)
+Maintained by [Rui Sun](https://threesr.github.io/) · 🌐 [Website](https://threesr.github.io/Awesome-Inference-Time-Scaling/) · Sister list: [Awesome Visual Tool-Use Agents](https://github.com/uclanlp/Awesome-Visual-Tool-Use-Agent)
 
 If you think our paper list is helpful, please Star⭐. Thanks! We will continue to update.
 
@@ -69,7 +69,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 - 🌲 [Search and Verifiers](#search-and-verifiers) (36)
 - ⚡ [Parallel Scaling](#parallel-scaling) (11)
 - 🔄 [Sequential Refinement](#sequential-refinement) (5)
-- ⏱️ [Efficient Test-Time Scaling](#efficient-test-time-scaling) (27)
+- ⏱️ [Efficient Test-Time Scaling](#efficient-test-time-scaling) (28)
 - 🧠 [Test-Time Training and RL](#test-time-training-and-rl) (14)
 - 🎨 [Generation and Diffusion](#generation-and-diffusion) (11)
 - 🧬 [Domain-Specific Applications](#domain-specific-applications) (18)
