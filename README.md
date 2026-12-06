@@ -64,7 +64,7 @@ Optional flags: `--code <github-url>` adds an Official Code line, `--publisher-n
 
 Entries are grouped by topic; within each topic they are listed newest-first.
 
-- 🔁 [Self-Improvement and RSI](#self-improvement-and-rsi) (27)
+- 🔁 [Self-Improvement and RSI](#self-improvement-and-rsi) (28)
 - 🤖 [Agentic Test-Time Scaling](#agentic-test-time-scaling) (25)
 - 🌲 [Search and Verifiers](#search-and-verifiers) (36)
 - ⚡ [Parallel Scaling](#parallel-scaling) (11)
@@ -124,6 +124,19 @@ Entries are grouped by topic; within each topic they are listed newest-first.
     <details>
     <summary>Expand</summary>
     Recursive self-improvement of AI agents is usually studied as open-ended self-rewriting scored by a benchmark. We study a bounded form in production: an LLM software factory that turns its failures into written rules, carries them across projects, and changes its own scripts only through proposals a human approves. Across 6 repositories it accumulated 104 rules, ported 123 copies between repositories and received 96 improvement proposals. We tested four claims against tests fixed in advance. No ported rule recorded a recurrence in its new repository, while 5 of 104 rules recorded one where they were written: weak, self-reported support for transfer. Rules that named a mechanical check recurred at least as often as prose rules; a short Poisson model shows how this comparison can be confounded by how often the guarded failure occurs. The deterministic gates guarding the loop had defects their own harness missed: of 10 gate defects, the harness found 0 and an independent second agent found 8. Proposals per delivered task, our proxy for human load, did not fall: they went from 0.40 to 1.50 across 4 project-to-project steps. The same loop built a non-software pipeline, the one that wrote this paper, which we present as a step from a software factory to a solution factory.
+    </details>
+
+🔹 [ToolSmith: An Automatic Tool-Generation Framework for Multimodal Search Agents](https://arxiv.org/abs/2611.31198)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2611.31198)
+- 💻 **Official Code:** [OpenVLHarness](https://github.com/uclanlp/OpenVLHarness)
+- 👤 **Authors:** Rui Sun, Junhua Huang, Luca Zancato, Md Mofijul Islam, Kai-Wei Chang
+- 🗓️ **Date:** 2026-11-23
+- 📑 **Publisher:** arXiv.org; accepted to Findings of EMNLP 2026
+- 💡 **TL;DR:** A multimodal search agent grows new tools from its own failures on top of a lean base library and reuses them; it improves over the base library on 3 in-domain and 10 out-of-domain benchmarks, with larger backbones gaining more.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Recent multimodal search agents use reasoning, vision, and live web search across many turns to answer questions beyond parametric knowledge by orchestrating a small library of hand-crafted search and visual tools. However, the library is laborious to create and maintain, and frozen when new query types, evidence formats, and failure modes are encountered in the wild. Human practitioners, by contrast, cope with insufficient tools by fashioning new ones from familiar parts and reusing them across tasks. Inspired by this, we propose ToolSmith, an automatic tool-generation framework that grows and reuses modules on top of a lean base tool library. We evaluate ToolSmith on three in-domain multimodal search benchmarks and ten out-of-domain benchmarks under a VLM-as-a-Judge protocol. ToolSmith consistently improves over the base library across deployed agents of varying scales, with larger backbones reaping greater gains, demonstrating the scalability of the approach. Our code and data are available at this https URL.
     </details>
 
 🔹 [RSI-Opt: Recursive Self-Improvement Optimizer Agents For Model Training](https://arxiv.org/abs/2610.32026)
