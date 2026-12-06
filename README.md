@@ -64,7 +64,7 @@ Optional flags: `--code <github-url>` adds an Official Code line, `--publisher-n
 
 Entries are grouped by topic; within each topic they are listed newest-first.
 
-- 🔁 [Self-Improvement and RSI](#self-improvement-and-rsi) (10)
+- 🔁 [Self-Improvement and RSI](#self-improvement-and-rsi) (27)
 - 🤖 [Agentic Test-Time Scaling](#agentic-test-time-scaling) (25)
 - 🌲 [Search and Verifiers](#search-and-verifiers) (36)
 - ⚡ [Parallel Scaling](#parallel-scaling) (11)
@@ -77,6 +77,78 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 - 📚 [Surveys and Position](#surveys-and-position) (8)
 
 ### Self-Improvement and RSI
+
+🔹 [From Self-Correction to Self-Evolution: Agentic Test-Time Learning for Mathematical Reasoning](https://arxiv.org/abs/2612.03069)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2612.03069)
+- 👤 **Authors:** Rui Zou, Yutao Zhu, Mengqi Wei, Ji-Rong Wen
+- 🗓️ **Date:** 2026-12-02
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Four agents turn self-verification and correction experience into reusable skills for math reasoning, with frozen weights and no ground-truth feedback.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Recent advances in self-correction (SC) and recursive self-improvement (RSI) offer new ways to improve large language models' reasoning. A natural approach is to accumulate correction experience as reusable skills to guide subsequent problem solving. To this end, we propose SC2SE (Self-Correction to Self-Evolution), an agentic test-time learning framework for mathematical reasoning. With model parameters frozen and without requiring ground-truth answers as learning feedback, SC2SE learns from its own verification and revision experience through four collaborating agents for problem solving, stepwise correction, skill evolution, and role calibration. These agents distill correction experience into skills; role calibration checks each skill's suitability for the solver role before and after skill aggregation, turning diagnoses of existing solutions into actionable guidance for subsequent problem solving. Updated skills guide the next round of problem solving, and new answers undergo further verification and correction, forming a test-time self-evolution loop: correction → skill accumulation → skill-assisted answering → further correction. We conduct same-pool evaluation on four mainstream large language models and five public mathematics datasets. The results show that skill-assisted initial answers achieve higher mean accuracy (ACC) than the compared RSI baselines; with further correction, SC2SE improves mean ACC by 14.3 percentage points over the highest mean ACC among the compared baselines. Together with component comparisons and process case studies, these results support the complementary roles of self-correction and skill accumulation: correction provides experience for skill learning, while accumulated skills support subsequent problem solving and revision.
+    </details>
+
+🔹 [Grounded Recursive Self-Improvement of Robot Agents](https://arxiv.org/abs/2611.39595)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2611.39595)
+- 👤 **Authors:** Zhanjiang Yang, Xinan Xu
+- 🗓️ **Date:** 2026-11-29
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** A robot agent rewrites only its own text harness, with grounded facts, a static gate, and paired validation; graded on a six-level scale, it reaches transfer to unseen task families (L3).
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Robots increasingly carry out tasks on their own, yet making them better is still largely driven by people. Recursive self-improvement would let a robot improve both how it acts and how it improves, without giving up safety. We ask how far a robot agent can go toward this when the only thing it may change is its own harness, the text its frozen language model reads. We grade the answer on a recent six-level scale of physical recursive self-improvement. Our agent drives a simulated six-axis arm through nine low-level tools. A proposer rewrites the rules and facts in its harness, each fact grounded in a measurement the robot made; a static gate and a paired validation decide which rewrites are kept, and every gain is measured on task families the procedure never sees. The answer: improvement that carries over to unseen task families, yes (L3); improving the improvement procedure, one promoted step whose advantage is not resolved over runs (L4); verified and safe recursive gain, not shown (L5). Kept harnesses pass 18 to 42 more of 99 held-out episodes than the starting harness, and under a fixed request budget what they learn is mainly request economy, not body knowledge. At the meta level the procedure first drifted toward the body; a rewrite was promoted only after we added a gate that keeps the method robot-agnostic. Every held-out table contact came from an improved harness and from one finger part that no tool reports, so such hazards must be protected constraints. Code is available at this https URL.
+    </details>
+
+🔹 [Recursively Self-Improving LLM Agents with Causality-Driven Exploration](https://arxiv.org/abs/2611.39123)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2611.39123)
+- 👤 **Authors:** Langzhou He, Qitian Wu, Junhua Liu, Linjie Xu, Philip S. Yu, David Wipf
+- 🗓️ **Date:** 2026-11-28
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Shows that reusing experimental outcomes as both reward and evidence inflates false positives in self-improving agents, and proposes Lock Before Reveal to keep estimates unbiased.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Recursively self-improving LLM agents propose candidates, verify them against a reward, and build on what works. Existing agents assume this reward can be queried repeatedly without consequence. In this paper, we show that this assumption fails in randomized experiments, where the outcomes that verify an agent's proposals are also the evidence it reports: reusing them invalidates the reported confidence intervals, and false positives reach 11% where 5% is expected. To address this, we propose Lock Before Reveal (LBR), a simple rule that fixes the analysis of each batch before its outcomes are revealed. The treatment-effect estimate then provably stays unbiased under any search policy, and in our tests false positives return to the level of an analysis with no search. Building on LBR, we develop a self-improving agent that searches for programs that sharpen the estimate, with exploration driven by a causal reward. Across ten experiments built from real-world databases and twelve LLMs, it preserves valid coverage while using 100% of the observations, reducing confidence interval widths by up to 44% compared to unadjusted estimation.
+    </details>
+
+🔹 [From Software Factory to Solution Factory: Bounded, Human-Gated Recursive Self-Improvement of an LLM Agent Pipeline Across Projects](https://arxiv.org/abs/2611.38501)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2611.38501)
+- 👤 **Authors:** Qiyu Zhang
+- 🗓️ **Date:** 2026-11-28
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** A production LLM software factory turns failures into rules and changes its own scripts only via human-approved proposals; across 6 repositories, human load did not fall.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Recursive self-improvement of AI agents is usually studied as open-ended self-rewriting scored by a benchmark. We study a bounded form in production: an LLM software factory that turns its failures into written rules, carries them across projects, and changes its own scripts only through proposals a human approves. Across 6 repositories it accumulated 104 rules, ported 123 copies between repositories and received 96 improvement proposals. We tested four claims against tests fixed in advance. No ported rule recorded a recurrence in its new repository, while 5 of 104 rules recorded one where they were written: weak, self-reported support for transfer. Rules that named a mechanical check recurred at least as often as prose rules; a short Poisson model shows how this comparison can be confounded by how often the guarded failure occurs. The deterministic gates guarding the loop had defects their own harness missed: of 10 gate defects, the harness found 0 and an independent second agent found 8. Proposals per delivered task, our proxy for human load, did not fall: they went from 0.40 to 1.50 across 4 project-to-project steps. The same loop built a non-software pipeline, the one that wrote this paper, which we present as a step from a software factory to a solution factory.
+    </details>
+
+🔹 [RSI-Opt: Recursive Self-Improvement Optimizer Agents For Model Training](https://arxiv.org/abs/2610.32026)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2610.32026)
+- 👤 **Authors:** Binghang Lu, Yige Sun, Guang Lin
+- 🗓️ **Date:** 2026-10-23
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** A meta-agent recursively evolves the prompt, playbook, optimizer-code library, and decision cadence of an LLM agent that tunes neural-network training, with policies transferring across models.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Conventional neural-network training typically follows a predefined optimization recipe, motivating a LLM agent that monitors training dynamics and adjusts optimizer settings as training progresses, but a fixed agent policy does not accumulate experience across runs. We introduce RSI-Opt, a plug-and-play Recursive Self-Improvement Optimizer Agents which evolves the knowledge that guides this process: a prompt, a playbook of procedures, a library of tested optimizer code, and a decision cadence. A meta-agent rewrites this policy using evidence from earlier runs, and an archive retains evaluated policies for further evolution. Across 5 generations on three training tasks, the meta-agents develop reusable procedures and code and conduct their own CPU proxy experiments. RSI-Opt substantially improves optimizer-agent performance, with representative raw-space summary z-scores increasing from +10.48 to +14.33 on the evolution suite with Opus 5.5 and from -0.36 to +3.11 on held-out tasks with GPT-5.5 through cross-model policy transfer. On the Burgers PDE, it reduces mean relative L2 error by approximately 2.7-fold with Opus 5.5 and 8.8-fold with GPT-6.1 over the fixed-prompt agent baseline, although PDE transfer varies across LLMs and tasks. Controlled comparisons show that the evolved policy combines reusable optimization knowledge with adaptation to each task: initial decisions capture most observed gains on seen tasks, while continued adaptation improves outcomes on unseen tasks. These findings demonstrate how procedures and executable tools accumulated across training runs can improve optimizer-agent performance and support transfer to scientific machine learning.
+    </details>
+
+🔹 [Recursive Self-Improvement on a Budget: Scoring Code Edits Before They Run](https://arxiv.org/abs/2610.29121)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2610.29121)
+- 👤 **Authors:** Erfan Darzi, Sree Bhargavi Balija, Sheng He
+- 🗓️ **Date:** 2026-10-21
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Ranks a self-rewriting coding agent's proposed scaffold edits before running them, using a frozen linear score over the parent's solve rate and features of the diff.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    A coding agent that rewrites its own scaffold has to choose which proposed edit to expand before that edit has been evaluated, and the search then has to return one agent. Each run fits one linear readout on the parent's steering-split solve rate and eight coordinates of the proposed diff, from 96 scaffold edits labeled by four evaluations of a 16-instance fit split, and then freezes the coefficients. HumanEval+ reserves 48 instances as the steering split and Polyglot reserves 64. That split scores parents and keeps an archive of four nodes. Huxley-Gödel Machine selection draws a parent by Thompson sampling on the steering counts of nodes that have already been evaluated, and it expands the child that parent proposes. Every method then returns the earliest evaluated node whose steering-split solve count is maximal. The tables report the held-out score of that node on the other 100 HumanEval+ instances and the other 145 Polyglot instances, next to the root scaffold and the calibration edit with the highest fit-split label. Twelve runs of GPT-4o return a node at 87.0% on held-out HumanEval+, against 84.2% for the parent-rate ablation. On that split Huxley-Gödel Machine selection returns 85.1%, the root is at 81.2%, and the calibration-best edit is at 82.8%. On the same split Claude Sonnet 4.5 returns 86.6%, beside 86.5% for Huxley-Gödel Machine selection, 85.3% for the parent-rate ablation, and 85.1% for the calibration-best edit.
+    </details>
 
 🔹 [Recursive self-improvement of AI research agents](https://arxiv.org/abs/2609.26457)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2609.26457)
@@ -103,6 +175,30 @@ Entries are grouped by topic; within each topic they are listed newest-first.
     An LLM agent's capability is largely magnified by its harness, namely the prompts, control flow, tooling, memory, and context management surrounding the frozen backbone model. Recent methods increasingly automate this process by iteratively proposing and selecting component-wise edits of an agent harness, practically establishing a form of recursive self-improvement (RSI) at the agent-system level. However, such recursive evolution may overfit by memorizing the training tasks, showing large in-distribution gains that shrink or even vanish on out-of-distribution benchmarks. We introduce Regularized Recursive Self-Improvement of Agent Harnesses (RRSI), which incorporates the principles of regularizations into harness self-improvement by constraining the evolution candidate proposal and selection. The proposer operates with a temporally annealed budget, limiting how many edits a candidate can bundle, and it encourages unexplored trajectories based on evolution history. The selector is equipped with a critic and a pruner: the critic screens benchmark-specific proposals, while the pruner, removes changes that are too small, too expensive, or no longer useful. Together these constraints favor reusable agent mechanisms over benchmark-specific ones or even noises. Across eight benchmarks spanning coding, agentic workspace and engineering design tasks, RRSI gains up to 14.1 points on the split it evolves against and up to 4.7 points on the five out-of-distribution benchmarks, while producing a harness that runs on 30% fewer policy tokens than the unregularized evolution. Code is available at this https URL and project page is this https URL.
     </details>
 
+🔹 [Mendel Gödel Machine: Recursive Self-Improving Coding Agents via Comparative Evolution](https://arxiv.org/abs/2608.07645)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2608.07645)
+- 👤 **Authors:** Changzhi Liu, Yilun Liu, Sikuan Yan, Volker Tresp, Yunpu Ma
+- 🗓️ **Date:** 2026-08-07
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Adds comparative self-modifications to Gödel-machine coding agents: edits based on an agent's trajectories across many tasks, and on another lineage's trajectory on the same task.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Self-improving coding agents that iteratively rewrite their own source code have demonstrated impressive performance on coding tasks. However, existing solutions generally derive self-modification from a single failure trajectory at a time, overlooking rich comparative signals available in the agent's expanding archive of past attempts. According to Mendelian principles of controlled inheritance, we introduce Mendel Gödel Machine (MGM). In addition to the general single-trajectory clonal mutation, MGM includes two new types of self-modification that better utilizes evidences accumulated: the reaction-norm mutation edits an agent based on its trajectories on multiple tasks simultaneously, and the cross-lineage hybridization edits an agent using the trajectory of a reference agent from another lineage on the same task. Under an additive fitness landscape model, we prove theoretically and demonstrate via controlled surrogate simulation that the new strategies facilitate a faster and better convergence over single-trajectory baselines. Experiments on SWE-bench and Polyglot confirm MGM's consistent improvement in performance, efficiency, and generalizability.
+    </details>
+
+🔹 [Rethinking Self-Evolving Agent Skills: Feedback Dynamics over Multiple Rounds](https://arxiv.org/abs/2608.02636)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2608.02636)
+- 👤 **Authors:** Yuxuan Liu, Zhaochen Su, Yuhao Zhang, Jiahe Guo, Zhongwei Xie, Huihao Jing, Lingyun Xie, Qing Zong, Yauwai Yim, Zhixiong Zhang, Haoran Li, Yangqiu Song
+- 🗓️ **Date:** 2026-07-31
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** A controlled study of self-evolving skills across five benchmarks: evolution is sparse, gains depend on failed trajectories, and parallel sampling recovers some but not all of them.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Self-evolving skill systems promise to improve agents by turning execution feedback into persistent skill updates without changing the underlying model. Yet it remains unclear when further evolution helps, how successful and failed trajectories shape revision, and whether extra test-time computation can recover the same gains. To address these questions, we present a controlled evaluation framework across five benchmarks and three models. Our primary study contains 42 feedback runs across 14 supported model-benchmark settings. Within each setting, we hold the executor and optimizer configuration, revision procedure, validation rule, and round budget fixed, while varying only the feedback shown to the optimizer: successes and failures (Normal), failures only, or successes only. Evolution is sparse: only 55 of 388 candidates establish byte-distinct validation bests. Validation-based selection chooses an evolved skill in 11 of 14 settings, nine of which improve released-test performance. All 11 selections come from feedback conditions that include failed trajectories, although the relative ranking of Normal and Fail-only varies across settings. Validation and downstream evaluations on test, robustness, and transfer sometimes favor different feedback views. A broader SearchQA analysis covering eight models shows similarly sparse, feedback-dependent dynamics. In the GPT-5.5 test-time-scaling controls, oracle Parallel Sampling comes within 0.43 points of the evolved SearchQA skill but remains 30.96 points behind on SpreadsheetBench; Sequential Refinement recovers neither gain. Overall, persistent skill self-evolution is better understood as sparse, validation-filtered search with model- and benchmark-dependent returns, rather than steady improvement from additional rounds. The implementation is available at this https URL.
+    </details>
+
 🔹 [MetaSkill-Evolve: Recursive Self-Improvement of LLM Agents via Two-Timescale Meta-Skill Evolution](https://arxiv.org/abs/2607.05297)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2607.05297)
 - 👤 **Authors:** Zefeng Wang, Minxi Yan, Jinhe Bi, Sikuan Yan, Volker Tresp, Yunpu Ma
@@ -127,6 +223,18 @@ Entries are grouped by topic; within each topic they are listed newest-first.
     Computer-use agents, which leverage multimodal large language models (MLLMs) to operate computers and complete tasks, have attracted significant attention for their utility and versatility. A major challenge in developing these agents is collecting large-scale, high-quality trajectories. The standard approach generates synthetic data through a self-improving loop: an agent is placed in a verifiable environment and iteratively fine-tuned on its successful trajectories. Despite its effectiveness, this paradigm exploits only successful trajectories and discards the failed ones, even though failures carry rich information about a model's weaknesses. In this work, we explore a complementary failure-driven self-improvement loop, a data-centric paradigm that turns failed trajectories into agent improvements. Specifically, we employ an LLM to diagnose failure modes, propose inference-time solutions, and generate code patches -- lightly verified by humans -- that upgrade the agent. We validate this approach with the state-of-the-art OpenCUA-72B model on the OSWorld benchmark, improving the success rate from 42.3% to 48.9%, a gain of 6.6 percentage points, without any additional training cost and with only modest inference overhead. Our results demonstrate that failure-driven self-improvement is a viable complement to success-based pipelines, enabling more efficient agent improvement.
     </details>
 
+🔹 [Recursive Self-Evolving Agents via Held-Out Selection](https://arxiv.org/abs/2606.28374)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2606.28374)
+- 👤 **Authors:** Michael Nguyen, Quoc Nguyen, Paul Vuong
+- 🗓️ **Date:** 2026-06-17
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** An agent rewrites a three-layer natural-language state (strategy, skills, playbook) and keeps a rewrite only if it does not regress on a held-out split; compared head-to-head with six baselines.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    LLM agents are increasingly improved without weight updates by evolving a natural-language artifact, such as reflections, workflows, playbooks, cheatsheets, or optimized prompts, that conditions a frozen policy. Such methods are typically reported as wins on the single benchmark where they help. We study them apples-to-apples and surface a sharper picture. We introduce RSEA, a Recursive Self-Evolving Agent that carries a compact three-layer natural-language state: an imperative strategy, reusable skills, and a procedural playbook. Across generations, RSEA rewrites all three layers from its own trajectories and commits a candidate only if it does not regress on a disjoint held-out split, using a strict keep-better gate. Across four diverse benchmarks, ALFWorld, GAIA, τ-bench, and WebShop, and six faithful baselines, ReAct, Reflexion, GEPA, AWM, ACE, and Dynamic Cheatsheet, all evaluated on one shared local backbone, we find three main results. First, no artifact universally wins. RSEA is the strongest single-pass method on ALFWorld, reaching 69.3% compared with 64.6% for ReAct (McNemar (p=0.015)), and reaches 79.4% with retry, the best overall result. However, concrete-workflow induction, represented by AWM, is best on the strong-backbone tool-use tasks. Second, unguarded context evolution is high-variance and unsafe. Dynamic Cheatsheet, which curates context online without a held-out gate, is near-best on ALFWorld at 70.7%, yet collapses on WebShop, with a score of 0.14 compared with 0.43 for ReAct. Third, RSEA's strict held-out selection is what makes recursive self-evolution monotone-safe: it never significantly underperforms the base agent on any benchmark and falls back to vanilla ReAct when evolved context would hurt.
+    </details>
+
 🔹 [Test-Time Learning with an Evolving Library](https://arxiv.org/abs/2605.14477)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2605.14477)
 - 👤 **Authors:** Weijia Xu, Alessandro Sordoni, C. Singh, Zelalem Gero, Michel Galley, Xingdi Yuan, Jianfeng Gao
@@ -137,6 +245,31 @@ Entries are grouped by topic; within each topic they are listed newest-first.
     <details>
     <summary>Expand</summary>
     We introduce EvoLib, a test-time learning framework that enables large language models to accumulate, reuse, and evolve knowledge across problem instances without parameter updates or external supervision. Instead of adapting model parameters, our approach maintains a shared library of knowledge abstractions, including modular skills and reflective insights, automatically extracted from the model's own inference trajectories. To support continual improvement, we introduce a principled weighting and consolidation mechanism that jointly optimizes for immediate utility and long-term value. This allows simple, instance-specific abstractions to evolve into more general and reusable ones over time. Across challenging benchmarks in mathematical reasoning, code generation, and multi-turn agentic environments, EvoLib improves substantially over the top test-time scaling and learning methods without ground-truth feedback.
+    </details>
+
+🔹 [Hyperagents](https://arxiv.org/abs/2603.19461)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2603.19461)
+- 💻 **Official Code:** [HyperAgents](https://github.com/facebookresearch/HyperAgents)
+- 👤 **Authors:** Jenny Zhang, Bingchen Zhao, Wannan Yang, Jakob Foerster, Jeff Clune, Minqi Jiang, Sam Devlin, Tatiana Shavrina
+- 🗓️ **Date:** 2026-03-19
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Hyperagents merge a task agent and a meta agent into one editable program, so the self-modification procedure itself can be improved, extending DGM beyond coding.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Self-improving AI systems aim to reduce reliance on human engineering by learning to improve their own learning and problem-solving processes. Existing approaches to self-improvement rely on fixed, handcrafted meta-level mechanisms, fundamentally limiting how fast such systems can improve. The Darwin Gödel Machine (DGM) demonstrates open-ended self-improvement in coding by repeatedly generating and evaluating self-modified variants. Because both evaluation and self-modification are coding tasks, gains in coding ability can translate into gains in self-improvement ability. However, this alignment does not generally hold beyond coding domains. We introduce hyperagents, self-referential agents that integrate a task agent (which solves the target task) and a meta agent (which modifies itself and the task agent) into a single editable program. Crucially, the meta-level modification procedure is itself editable, enabling metacognitive self-modification, improving not only the task-solving behavior, but also the mechanism that generates future improvements. We instantiate this framework by extending DGM to create DGM-Hyperagents (DGM-H), eliminating the assumption of domain-specific alignment between task performance and self-modification skill to potentially support self-accelerating progress on any computable task. Across diverse domains, the DGM-H improves performance over time and outperforms baselines without self-improvement or open-ended exploration, as well as prior self-improving systems. Furthermore, the DGM-H improves the process by which it generates new agents (e.g., persistent memory, performance tracking), and these meta-level improvements transfer across domains and accumulate across runs. DGM-Hyperagents offer a glimpse of open-ended AI systems that do not merely search for better solutions, but continually improve their search for how to improve.
+    </details>
+
+🔹 [Learning to Self-Evolve](https://arxiv.org/abs/2603.18620)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2603.18620)
+- 👤 **Authors:** Xiaoyin Chen, Canwen Xu, Yite Wang, Boyi Liu, Zhewei Yao, Yuxiong He
+- 🗓️ **Date:** 2026-03-19
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Trains a 4B model with RL to edit its own context at test time, rewarding each edit by the downstream gain; it beats GPT-5- and Claude-driven self-evolution and prompt optimizers.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    We introduce Learning to Self-Evolve (LSE), a reinforcement learning framework that trains large language models (LLMs) to improve their own contexts at test time. We situate LSE in the setting of test-time self-evolution, where a model iteratively refines its context from feedback on seen problems to perform better on new ones. Existing approaches rely entirely on the inherent reasoning ability of the model and never explicitly train it for this task. LSE reduces the multi-step evolution problem to a single-step RL objective, where each context edit is rewarded by the improvement in downstream performance. We pair this objective with a tree-guided evolution loop. On Text-to-SQL generation (BIRD) and general question answering (MMLU-Redux), a 4B-parameter model trained with LSE outperforms self-evolving policies powered by GPT-5 and Claude Sonnet 4.5, as well as prompt optimization methods including GEPA and TextGrad, and transfers to guide other models without additional training. Our results highlight the effectiveness of treating self-evolution as a learnable skill.
     </details>
 
 🔹 [Test-time Recursive Thinking: Self-Improvement without External Feedback](https://arxiv.org/abs/2602.03094)
@@ -175,6 +308,43 @@ Entries are grouped by topic; within each topic they are listed newest-first.
     Current Large Language Models (LLMs) exhibit a critical modal disconnect: they possess vast semantic knowledge but lack the procedural grounding to respect the immutable laws of the physical world. Consequently, while these agents implicitly function as world models, their simulations often suffer from physical hallucinations-generating plans that are logically sound but physically unexecutable. Existing alignment strategies predominantly rely on resource-intensive training or fine-tuning, which attempt to compress dynamic environmental rules into static model parameters. However, such parametric encapsulation is inherently rigid, struggling to adapt to the open-ended variability of physical dynamics without continuous, costly retraining. To bridge this gap, we introduce WorldMind, a framework that autonomously constructs a symbolic World Knowledge Repository by synthesizing environmental feedback. Specifically, it unifies Process Experience to enforce physical feasibility via prediction errors and Goal Experience to guide task optimality through successful trajectories. Experiments on EB-ALFRED and EB-Habitat demonstrate that WorldMind achieves superior performance compared to baselines with remarkable cross-model and cross-environment transferability.
     </details>
 
+🔹 [Huxley-Gödel Machine: Human-Level Coding Agent Development by an Approximation of the Optimal Self-Improving Machine](https://arxiv.org/abs/2510.21614)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2510.21614)
+- 💻 **Official Code:** [HGM](https://github.com/metauto-ai/HGM)
+- 👤 **Authors:** Wenyi Wang, Piotr Piękos, Li Nanbo, Firas Laakom, Yimeng Chen, Mateusz Ostaszewski, Mingchen Zhuge, Jürgen Schmidhuber
+- 🗓️ **Date:** 2025-10-24
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Coding benchmark score is a poor proxy for self-improvement potential; HGM scores an agent by its descendants' performance (CMP) to guide the self-modification tree search.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Recent studies operationalize self-improvement through coding agents that edit their own codebases. They grow a tree of self-modifications through expansion strategies that favor higher software engineering benchmark performance, assuming that this implies more promising subsequent self-modifications. However, we identify a mismatch between the agent's self-improvement potential (metaproductivity) and its coding benchmark performance, namely the Metaproductivity-Performance Mismatch. Inspired by Huxley's concept of clade, we propose a metric (CMP) that aggregates the benchmark performances of the descendants of an agent as an indicator of its potential for self-improvement. We show that, in our self-improving coding agent development setting, access to the true CMP is sufficient to simulate how the Gödel Machine would behave under certain assumptions. We introduce the Huxley-Gödel Machine (HGM), which, by estimating CMP and using it as guidance, searches the tree of self-modifications. On SWE-bench Verified and Polyglot, HGM outperforms prior self-improving coding agent development methods while using fewer allocated CPU hours. Last but not least, HGM demonstrates strong transfer to other coding datasets and large language models. The agent optimized by HGM on SWE-bench Verified with GPT-5-mini and evaluated on SWE-bench Lite with GPT-5 achieves human-level performance, matching the best officially checked results of human-engineered coding agents. Our code is publicly available at this https URL.
+    </details>
+
+🔹 [EvoTest: Evolutionary Test-Time Learning for Self-Improving Agentic Systems](https://arxiv.org/abs/2510.13220)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2510.13220)
+- 👤 **Authors:** Yufei He, Juncheng Liu, Yue Liu, Yibo Li, Tri Cao, Zhiyuan Hu, Xinxing Xu, Bryan Hooi
+- 🗓️ **Date:** 2025-10-15
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Introduces the J-TTL benchmark (replay the same game across episodes) and EvoTest, where an evolver agent rewrites the prompt, memory, hyperparameters, and tool routines after each episode.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    A fundamental limitation of current AI agents is their inability to learn complex skills on the fly at test time, often behaving like "clever but clueless interns" in novel environments. This severely limits their practical utility. To systematically measure and drive progress on this challenge, we first introduce the Jericho Test-Time Learning (J-TTL) benchmark. J-TTL is a new evaluation setup where an agent must play the same game for several consecutive episodes, attempting to improve its performance from one episode to the next. On J-TTL, we find that existing adaptation methods like reflection, memory, or reinforcement learning struggle. To address the challenges posed by our benchmark, we present EvoTest, an evolutionary test-time learning framework that improves an agent without any fine-tuning or gradients-by evolving the entire agentic system after every episode. EvoTest has two roles: the Actor Agent, which plays the game, and the Evolver Agent, which analyzes the episode transcript to propose a revised configuration for the next run. This configuration rewrites the prompt, updates memory by logging effective state-action choices, tunes hyperparameters, and learns the tool-use routines. On our J-TTL benchmark, EvoTest consistently increases performance, outperforming not only reflection and memory-only baselines but also more complex online fine-tuning methods. Notably, our method is the only one capable of winning two games (Detective and Library), while all baselines fail to win any.
+    </details>
+
+🔹 [Self-Improving LLM Agents at Test-Time](https://arxiv.org/abs/2510.07841)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2510.07841)
+- 👤 **Authors:** Emre Can Acikgoz, Cheng Qian, Heng Ji, Dilek Hakkani-Tür, Gokhan Tur
+- 🗓️ **Date:** 2025-10-09
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Test-time self-improvement: the agent finds samples it is uncertain on, generates similar examples, and fine-tunes on them on the fly.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    One paradigm of language model (LM) fine-tuning relies on creating large training datasets, under the assumption that high quantity and diversity will enable models to generalize to novel tasks after post-training. In practice, gathering large sets of data is inefficient, and training on them is prohibitively expensive; worse, there is no guarantee that the resulting model will handle complex scenarios or generalize better. Moreover, existing techniques rarely assess whether a training sample provides novel information or is redundant with the knowledge already acquired by the model, resulting in unnecessary costs. In this work, we explore a new test-time self-improvement method to create more effective and generalizable agentic LMs on-the-fly. The proposed algorithm can be summarized in three steps: (i) first it identifies the samples that model struggles with (self-awareness), (ii) then generates similar examples from detected uncertain samples (self-data augmentation), and (iii) uses these newly generated samples at test-time fine-tuning (self-improvement). We study two variants of this approach: Test-Time Self-Improvement (TT-SI), where the same model generates additional training examples from its own uncertain cases and then learns from them, and contrast this approach with Test-Time Distillation (TT-D), where a stronger model generates similar examples for uncertain cases, enabling student to adapt using distilled supervision. Empirical evaluations across different agent benchmarks demonstrate that TT-SI improves the performance with +5.48% absolute accuracy gain on average across all benchmarks and surpasses other standard learning methods, yet using 68x less training samples. Our findings highlight the promise of TT-SI, demonstrating the potential of self-improvement algorithms at test-time as a new paradigm for building more capable agents toward self-evolution.
+    </details>
+
 🔹 [ReasoningBank: Scaling Agent Self-Evolving with Reasoning Memory](https://arxiv.org/abs/2509.25140)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2509.25140)
 - 👤 **Authors:** Siru Ouyang, Jun Yan, I-Hung Hsu, Yanfei Chen, Ke Jiang, Zifeng Wang, Rujun Han, Long T. Le, Samira Daruki, Xiangru Tang, Vishy Tirumalashetty, George Lee, Mahsan Rofouei, Hangfei Lin, Jiawei Han, Chen-Yu Lee, Tomas Pfister
@@ -197,6 +367,45 @@ Entries are grouped by topic; within each topic they are listed newest-first.
     <details>
     <summary>Expand</summary>
     Today's AI systems have human-designed, fixed architectures and cannot autonomously and continuously improve themselves. The advance of AI could itself be automated. If done safely, that would accelerate AI development and allow us to reap its benefits much sooner. Meta-learning can automate the discovery of novel algorithms, but is limited by first-order improvements and the human design of a suitable search space. The Gödel machine proposed a theoretical alternative: a self-improving AI that repeatedly modifies itself in a provably beneficial manner. Unfortunately, proving that most changes are net beneficial is impossible in practice. We introduce the Darwin Gödel Machine (DGM), a self-improving system that iteratively modifies its own code (thereby also improving its ability to modify its own codebase) and empirically validates each change using coding benchmarks. Inspired by Darwinian evolution and open-endedness research, the DGM maintains an archive of generated coding agents. It grows the archive by sampling an agent from it and using a foundation model to create a new, interesting, version of the sampled agent. This open-ended exploration forms a growing tree of diverse, high-quality agents and allows the parallel exploration of many different paths through the search space. Empirically, the DGM automatically improves its coding capabilities (e.g., better code editing tools, long-context window management, peer-review mechanisms), increasing performance on SWE-bench from 20.0% to 50.0%, and on Polyglot from 14.2% to 30.7%. Furthermore, the DGM significantly outperforms baselines without self-improvement or open-ended exploration. All experiments were done with safety precautions (e.g., sandboxing, human oversight). The DGM is a significant step toward self-improving AI, capable of gathering its own stepping stones along paths that unfold into endless innovation.
+    </details>
+
+🔹 [A Self-Improving Coding Agent](https://arxiv.org/abs/2504.15228)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2504.15228)
+- 💻 **Official Code:** [self_improving_coding_agent](https://github.com/MaximeRobeyns/self_improving_coding_agent)
+- 👤 **Authors:** Maxime Robeyns, Martin Szummer, Laurence Aitchison
+- 🗓️ **Date:** 2025-04-21
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** A coding agent with basic tools edits its own codebase and lifts its score on a SWE-bench Verified subset from 17% to 53%, with no gradient updates.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Recent advancements in Large Language Models (LLMs) have spurred interest in deploying LLM agents to undertake tasks in the world. LLMs are often deployed in agent systems: code that orchestrates LLM calls and provides them with tools. We demonstrate that an agent system, equipped with basic coding tools, can autonomously edit itself, and thereby improve its performance on benchmark tasks. We find performance gains from 17% to 53% on a random subset of SWE Bench Verified, with additional performance gains on LiveCodeBench, as well as synthetically generated agent benchmarks. Our work represents an advancement in the automated and open-ended design of agentic systems, and demonstrates a data-efficient, non gradient-based learning mechanism driven by LLM reflection and code updates.
+    </details>
+
+🔹 [Gödel Agent: A Self-Referential Agent Framework for Recursive Self-Improvement](https://arxiv.org/abs/2410.04444)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2410.04444)
+- 💻 **Official Code:** [Godel_Agent](https://github.com/Arvid-pku/Godel_Agent)
+- 👤 **Authors:** Xunjian Yin, Xinyi Wang, Liangming Pan, Li Lin, Xiaojun Wan, William Yang Wang
+- 🗓️ **Date:** 2024-10-06
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** A Gödel-machine-inspired agent that uses an LLM to rewrite its own logic and behavior at runtime, guided only by a high-level objective.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    The rapid advancement of large language models (LLMs) has significantly enhanced the capabilities of AI-driven agents across various tasks. However, existing agentic systems, whether based on fixed pipeline algorithms or pre-defined meta-learning frameworks, cannot search the whole agent design space due to the restriction of human-designed components, and thus might miss the globally optimal agent design. In this paper, we introduce Gödel Agent, a self-evolving framework inspired by the Gödel machine, enabling agents to recursively improve themselves without relying on predefined routines or fixed optimization algorithms. Gödel Agent leverages LLMs to dynamically modify its own logic and behavior, guided solely by high-level objectives through prompting. Experimental results on mathematical reasoning and complex agent tasks demonstrate that implementation of Gödel Agent can achieve continuous self-improvement, surpassing manually crafted agents in performance, efficiency, and generalizability.
+    </details>
+
+🔹 [Self-Taught Optimizer (STOP): Recursively Self-Improving Code Generation](https://arxiv.org/abs/2310.02304)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2310.02304)
+- 💻 **Official Code:** [stop](https://github.com/microsoft/stop)
+- 👤 **Authors:** Eric Zelikman, Eliana Lorch, Lester Mackey, Adam Tauman Kalai
+- 🗓️ **Date:** 2023-10-03
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** A seed LM-based improver program is run on its own code; the improved improver writes better programs, though the LM itself is never changed (not full RSI).
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Several recent advances in AI systems solve problems by providing a "scaffolding" program that structures multiple calls to language models (LMs) to generate better outputs. A scaffolding program is written in a programming language such as Python. In this work, we use a language-model-infused scaffolding program to improve itself. We start with a seed "improver" that improves an input program according to a given utility function by querying an LM several times and returning the best solution. We then run this seed improver to improve itself. Across a small set of downstream tasks, the resulting improved improver generates programs with significantly better performance than its seed improver. A variety of self-improvement strategies are proposed by the language model, including beam search, genetic algorithms, and simulated annealing. Since the language models themselves are not altered, this is not full recursive self-improvement. Nonetheless, it demonstrates that a modern language model, GPT-4 in our experiments, is capable of writing code that can call itself to improve itself. We consider concerns around the development of self-improving technologies and evaluate the frequency with which the generated code bypasses a sandbox.
     </details>
 
 ### Agentic Test-Time Scaling
