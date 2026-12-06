@@ -85,6 +85,19 @@
 },
 {
 "section": "Self-Improvement and RSI",
+"title": "ToolSmith: An Automatic Tool-Generation Framework for Multimodal Search Agents",
+"url": "https://arxiv.org/abs/2611.31198",
+"arxiv": "2611.31198",
+"authors": "Rui Sun, Junhua Huang, Luca Zancato, Md Mofijul Islam, Kai-Wei Chang",
+"date": "2026-11-23",
+"venue": "arXiv.org; accepted to Findings of EMNLP 2026",
+"tldr": "A multimodal search agent grows new tools from its own failures on top of a lean base library and reuses them; it improves over the base library on 3 in-domain and 10 out-of-domain benchmarks, with larger backbones gaining more.",
+"code": "https://github.com/uclanlp/OpenVLHarness",
+"repo": "uclanlp/OpenVLHarness",
+"project": ""
+},
+{
+"section": "Self-Improvement and RSI",
 "title": "RSI-Opt: Recursive Self-Improvement Optimizer Agents For Model Training",
 "url": "https://arxiv.org/abs/2610.32026",
 "arxiv": "2610.32026",
