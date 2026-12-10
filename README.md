@@ -423,6 +423,14 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 ### Agentic Test-Time Scaling
 
+🔹 [Spatial Harness: Grounding Spatial Reasoning in Executable World States with Physics Engines](https://arxiv.org/abs/2611.11344)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2611.11344)
+- 💻 **Official Code:** [Spatial-Harness](https://github.com/tmlr-group/Spatial-Harness)
+- 👤 **Authors:** Chentao Cao, Zhanke Zhou, Sangni Duan, Bo Han, Hang Li
+- 🗓️ **Date:** 2026-11-08
+- 📑 **Publisher:** NeurIPS 2026
+- 💡 **TL;DR:** Grounds VLM spatial reasoning in executable MuJoCo physics world states via closed-loop Python execution and deterministic 3D feedback, boosting end-to-end accuracy across MindCube (+18.4%) and SpatialRGPT (+35.1%).
+
 🔹 [AgonAlpha: Autonomous Alpha Discovery via Prompt Economy and Scalable Agentic Search](https://arxiv.org/abs/2608.11250)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2608.11250)
 - 💻 **Official Code:** [AgonAlpha](https://github.com/AutoResearch-Factory/AgonAlpha)
