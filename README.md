@@ -423,6 +423,14 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 ### Agentic Test-Time Scaling
 
+🔹 [JevSpawn: Adaptive Agentic Inference through Compositional Action Spaces](https://arxiv.org/abs/2610.00437)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2610.00437)
+- 💻 **Official Code:** [JevSpawn](https://github.com/Hoyant-Su/JevSpawn)
+- 👤 **Authors:** Haoyang Su, Weiran Huang
+- 🗓️ **Date:** 2026-10-01
+- 📑 **Publisher:** arXiv
+- 💡 **TL;DR:** Connects natural-language task specifications to adaptive finite probabilistic action spaces with parallel action spawning, shared prefix reuse, and feedback-driven branch recovery without additional training.
+
 🔹 [Spatial Harness: Grounding Spatial Reasoning in Executable World States with Physics Engines](https://arxiv.org/abs/2611.11344)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2611.11344)
 - 💻 **Official Code:** [Spatial-Harness](https://github.com/tmlr-group/Spatial-Harness)
