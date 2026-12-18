@@ -2761,6 +2761,13 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 ### Surveys and Position
 
+🔹 [A Survey of Looped Transformers](https://doi.org/10.6084/m9.figshare.35397742)
+- 💻 **Official Portal & Index:** [Looped-Transformers](https://github.com/Hoyant-Su/Looped-Transformers) · [Project Page](https://hoyant-su.github.io/Looped-Transformers/)
+- 👤 **Authors:** Haoyang Su
+- 🗓️ **Date:** 2026-12-18
+- 📑 **Publisher:** Figshare (DOI: 10.6084/m9.figshare.35397742)
+- 💡 **TL;DR:** 250-page survey reviewing 670 works through Dec 2026 under a unified recurrent-operator framework separating computational depth from unique parameters—covering theory, architectures (Huginn, Ouro, MoR, Looped-MoE), adaptive halting, serving rooflines/KV codecs, 5 cross-modal domains, and variable-depth safety.
+
 🔹 [The Agent Loop: A Survey of Control Strategies, Skills, and Harnesses for LLM Agents](https://ssrn.com/abstract=7186738)
 - 👤 **Authors:** Jungseob Lee, Chanjun Park
 - 🗓️ **Date:** 2026-08
