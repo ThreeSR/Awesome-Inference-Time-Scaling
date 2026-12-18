@@ -423,6 +423,14 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 ### Agentic Test-Time Scaling
 
+🔹 [JevSpawn: Adaptive Agentic Inference through Compositional Action Spaces](https://arxiv.org/abs/2610.00437)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2610.00437)
+- 💻 **Official Code:** [JevSpawn](https://github.com/Hoyant-Su/JevSpawn)
+- 👤 **Authors:** Haoyang Su, Weiran Huang
+- 🗓️ **Date:** 2026-10-01
+- 📑 **Publisher:** arXiv
+- 💡 **TL;DR:** Connects natural-language task specifications to adaptive finite probabilistic action spaces with parallel action spawning, shared prefix reuse, and feedback-driven branch recovery without additional training.
+
 🔹 [Spatial Harness: Grounding Spatial Reasoning in Executable World States with Physics Engines](https://arxiv.org/abs/2611.11344)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2611.11344)
 - 💻 **Official Code:** [Spatial-Harness](https://github.com/tmlr-group/Spatial-Harness)
@@ -2752,6 +2760,13 @@ Entries are grouped by topic; within each topic they are listed newest-first.
     </details>
 
 ### Surveys and Position
+
+🔹 [A Survey of Looped Transformers](https://doi.org/10.6084/m9.figshare.35397742)
+- 💻 **Official Portal & Index:** [Looped-Transformers](https://github.com/Hoyant-Su/Looped-Transformers) · [Project Page](https://hoyant-su.github.io/Looped-Transformers/)
+- 👤 **Authors:** Haoyang Su
+- 🗓️ **Date:** 2026-12-18
+- 📑 **Publisher:** Figshare (DOI: 10.6084/m9.figshare.35397742)
+- 💡 **TL;DR:** 250-page survey reviewing 670 works through Dec 2026 under a unified recurrent-operator framework separating computational depth from unique parameters—covering theory, architectures (Huginn, Ouro, MoR, Looped-MoE), adaptive halting, serving rooflines/KV codecs, 5 cross-modal domains, and variable-depth safety.
 
 🔹 [The Agent Loop: A Survey of Control Strategies, Skills, and Harnesses for LLM Agents](https://ssrn.com/abstract=7186738)
 - 👤 **Authors:** Jungseob Lee, Chanjun Park
