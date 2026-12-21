@@ -64,7 +64,7 @@ Optional flags: `--code <github-url>` adds an Official Code line, `--publisher-n
 
 Entries are grouped by topic; within each topic they are listed newest-first.
 
-- 🔁 [Self-Improvement and RSI](#self-improvement-and-rsi) (28)
+- 🔁 [Self-Improvement and RSI](#self-improvement-and-rsi) (29)
 - 🤖 [Agentic Test-Time Scaling](#agentic-test-time-scaling) (25)
 - 🌲 [Search and Verifiers](#search-and-verifiers) (36)
 - ⚡ [Parallel Scaling](#parallel-scaling) (11)
@@ -161,6 +161,19 @@ Entries are grouped by topic; within each topic they are listed newest-first.
     <details>
     <summary>Expand</summary>
     A coding agent that rewrites its own scaffold has to choose which proposed edit to expand before that edit has been evaluated, and the search then has to return one agent. Each run fits one linear readout on the parent's steering-split solve rate and eight coordinates of the proposed diff, from 96 scaffold edits labeled by four evaluations of a 16-instance fit split, and then freezes the coefficients. HumanEval+ reserves 48 instances as the steering split and Polyglot reserves 64. That split scores parents and keeps an archive of four nodes. Huxley-Gödel Machine selection draws a parent by Thompson sampling on the steering counts of nodes that have already been evaluated, and it expands the child that parent proposes. Every method then returns the earliest evaluated node whose steering-split solve count is maximal. The tables report the held-out score of that node on the other 100 HumanEval+ instances and the other 145 Polyglot instances, next to the root scaffold and the calibration edit with the highest fit-split label. Twelve runs of GPT-4o return a node at 87.0% on held-out HumanEval+, against 84.2% for the parent-rate ablation. On that split Huxley-Gödel Machine selection returns 85.1%, the root is at 81.2%, and the calibration-best edit is at 82.8%. On the same split Claude Sonnet 4.5 returns 86.6%, beside 86.5% for Huxley-Gödel Machine selection, 85.3% for the parent-rate ablation, and 85.1% for the calibration-best edit.
+    </details>
+
+🔹 [AutoRef: Harness Optimization for Agentic Multi-Reference Image Generation](https://arxiv.org/abs/2609.35530)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2609.35530)
+- 💻 **Official Code:** [AutoRef](https://github.com/KuOnoda/AutoRef)
+- 👤 **Authors:** Yuta Oshima, Ku Onoda, Yusuke Iwasawa, Masahiro Suzuki, Yutaka Matsuo, Hiroki Furuta
+- 🗓️ **Date:** 2026-09-28
+- 📑 **Publisher:** arXiv.org; accepted to ICLR 2027
+- 💡 **TL;DR:** A coding agent rewrites the harness around frozen image and reasoning models, using separate tasks for feedback and selection; the result lifts FLUX.2 [klein] 4B from 5.72 to 7.37 on multi-reference generation.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Recent image generation models can take multiple reference images as input and combine them into a new image. However, multi-reference image generation remains challenging: models may omit or duplicate subjects from the references, or produce images in which multiple subjects appear unnaturally copied and pasted. Recent work has proposed image generation agents that combine image generation models, reasoning models, and a harness, which is an executable program that specifies how reference images are interpreted, how generation is performed, how outputs are diagnosed, and how the final image is selected. In multi-reference generation, however, references play different roles and outputs must satisfy many criteria at once, such as fidelity to each reference and the naturalness of the whole image, so many parts of the harness could be improved, from how references are processed to how outputs are diagnosed. This makes it hard to predict which changes will improve performance and by how much, and good harnesses difficult to design by hand; indeed, human-written harnesses vary widely in performance. We therefore propose AutoRef, which optimizes the harness automatically while keeping both models frozen: a coding agent iteratively rewrites the harness code. AutoRef separates the tasks whose feedback informs proposals from the tasks used to select candidates, and continues the search from a beam of the top-ranked harnesses on the selection tasks. Using this procedure, we discover AutoRef-Harness, which improves the open-weight FLUX.2 [klein] 4B from 5.72 to 7.37 (out of 10) on held-out four-reference tasks of the MultiBanana benchmark, matching or exceeding proprietary models including Nano Banana Pro and GPT-Image-1.5. Without re-optimization, the same harness also improves results when the generator, number of references, benchmark, evaluator, or reasoning model differs from those used in the search. We release our code and AutoRef-Harness at https://github.com/KuOnoda/AutoRef.
     </details>
 
 🔹 [Recursive self-improvement of AI research agents](https://arxiv.org/abs/2609.26457)
