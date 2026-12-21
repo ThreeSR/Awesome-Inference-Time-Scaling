@@ -69,7 +69,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 - 🌲 [Search and Verifiers](#search-and-verifiers) (36)
 - ⚡ [Parallel Scaling](#parallel-scaling) (11)
 - 🔄 [Sequential Refinement](#sequential-refinement) (5)
-- ⏱️ [Efficient Test-Time Scaling](#efficient-test-time-scaling) (28)
+- ⏱️ [Efficient Test-Time Scaling](#efficient-test-time-scaling) (29)
 - 🧠 [Test-Time Training and RL](#test-time-training-and-rl) (14)
 - 🎨 [Generation and Diffusion](#generation-and-diffusion) (11)
 - 🧬 [Domain-Specific Applications](#domain-specific-applications) (18)
@@ -1625,6 +1625,18 @@ Entries are grouped by topic; within each topic they are listed newest-first.
     </details>
 
 ### Efficient Test-Time Scaling
+
+🔹 [Not All Loops Cost the Same: Phase-Dependent Depth for Serving Looped Transformers](https://arxiv.org/abs/2611.07211)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2611.07211)
+- 👤 **Authors:** Zhixu Du, Yuhan Cheng, Hai "Helen" Li, Yiran Chen
+- 🗓️ **Date:** 2026-11-04
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Training-free serving for looped transformers that gives prefill and decode separate loop budgets and adapts prefill depth to queue load in vLLM, giving Huginn 19% more throughput at the same accuracy criterion on full HotpotQA.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Looped transformers scale inference-time reasoning by repeatedly reusing a shared core, increasing computation without increasing parameter count. Serving prefilling and decoding with a uniform loop budget couples their costs. We present LoopDuet, a phase-dependent depth and training-free serving approach that selects the two budgets jointly while preserving decoding depth at prefilling boundaries. Our vLLM implementation gathers tokens requiring further recurrence into compact batches, turning the selected allocation into executable savings with existing weights and attention kernels. At runtime, a queue-age controller adjusts prefilling depth to retain quality as demand changes. Experiments on the full HotpotQA dataset with one A100-80GB demonstrate two benefits of this flexibility. First, separate phase budgets improve the quality-throughput trade-off: Huginn delivers 19% more throughput than the fastest tested uniform setting meeting the same accuracy criterion, while a higher-throughput operating point gains 6.04 EM points over uniform depth eight at 97% of its throughput. Second, the same execution mechanism retains more quality under load: on two evaluated OLMo arrival traces, adaptive prefilling gains 0.92–1.35 EM points over the most accurate tested fixed-depth controls at the same 100% attainment of a one-second time-to-first-token target. Together, these results establish LoopDuet as a practical way to turn flexible model computation into higher serving capacity and better quality under load.
+    </details>
 
 🔹 [Robust Explanatory Analysis for Structured Optimization Networks (REASON) in Learning](https://arxiv.org/abs/2610.19378)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2610.19378)
