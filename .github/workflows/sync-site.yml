@@ -1,0 +1,39 @@
+# Rebuild the website data (gh-pages/papers.json) whenever the paper list changes.
+name: Sync website
+
+on:
+  push:
+    branches: [master]
+    paths: [README.md]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-site
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: list
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: site
+      - name: Rebuild papers.json
+        working-directory: site
+        run: python3 build_data.py ../list/README.md
+      - name: Commit and push if the papers changed
+        working-directory: site
+        run: |
+          if git diff --quiet papers.json; then echo "papers.json unchanged"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add papers.json
+          git commit -m "Sync papers from master (${GITHUB_SHA::7})"
+          git push

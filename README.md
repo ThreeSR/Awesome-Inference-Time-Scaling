@@ -64,17 +64,17 @@ Optional flags: `--code <github-url>` adds an Official Code line, `--publisher-n
 
 Entries are grouped by topic; within each topic they are listed newest-first.
 
-- 🔁 [Self-Improvement and RSI](#self-improvement-and-rsi) (29)
-- 🤖 [Agentic Test-Time Scaling](#agentic-test-time-scaling) (25)
+- 🔁 [Self-Improvement and RSI](#self-improvement-and-rsi) (38)
+- 🤖 [Agentic Test-Time Scaling](#agentic-test-time-scaling) (27)
 - 🌲 [Search and Verifiers](#search-and-verifiers) (36)
 - ⚡ [Parallel Scaling](#parallel-scaling) (11)
 - 🔄 [Sequential Refinement](#sequential-refinement) (5)
 - ⏱️ [Efficient Test-Time Scaling](#efficient-test-time-scaling) (29)
 - 🧠 [Test-Time Training and RL](#test-time-training-and-rl) (14)
 - 🎨 [Generation and Diffusion](#generation-and-diffusion) (11)
-- 🧬 [Domain-Specific Applications](#domain-specific-applications) (18)
-- 📊 [Benchmarks and Analysis](#benchmarks-and-analysis) (23)
-- 📚 [Surveys and Position](#surveys-and-position) (8)
+- 🧬 [Domain-Specific Applications](#domain-specific-applications) (19)
+- 📊 [Benchmarks and Analysis](#benchmarks-and-analysis) (26)
+- 📚 [Surveys and Position](#surveys-and-position) (12)
 
 ### Self-Improvement and RSI
 
@@ -126,6 +126,18 @@ Entries are grouped by topic; within each topic they are listed newest-first.
     Recursive self-improvement of AI agents is usually studied as open-ended self-rewriting scored by a benchmark. We study a bounded form in production: an LLM software factory that turns its failures into written rules, carries them across projects, and changes its own scripts only through proposals a human approves. Across 6 repositories it accumulated 104 rules, ported 123 copies between repositories and received 96 improvement proposals. We tested four claims against tests fixed in advance. No ported rule recorded a recurrence in its new repository, while 5 of 104 rules recorded one where they were written: weak, self-reported support for transfer. Rules that named a mechanical check recurred at least as often as prose rules; a short Poisson model shows how this comparison can be confounded by how often the guarded failure occurs. The deterministic gates guarding the loop had defects their own harness missed: of 10 gate defects, the harness found 0 and an independent second agent found 8. Proposals per delivered task, our proxy for human load, did not fall: they went from 0.40 to 1.50 across 4 project-to-project steps. The same loop built a non-software pipeline, the one that wrote this paper, which we present as a step from a software factory to a solution factory.
     </details>
 
+🔹 [Self-Upgrading Embodied Agents](https://arxiv.org/abs/2611.31117)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2611.31117)
+- 👤 **Authors:** Jiajun Fan, Neil He, Qinglong Zheng, Changyi Yang, Tong Wei, Andy Mao, Zetian Li, Chaoran Cheng, Hui Ren, Ruihan Guo, Xianrui Zhong, Xizheng Yu, Jingyuan Li, Xi Zhu, Kaiqu Liang, Chang Xu, Zun Qian, Zidi Xiong, Yuezhu Zhao, Xu Huang, Ge Liu
+- 🗓️ **Date:** 2026-11-23
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** A 27B household agent reviews its own episodes between tasks, traces a wasteful habit to one hidden-state direction, and edits one weight tensor, keeping an edit only if it beats its unchanged self; no gradients, reward model, or second model.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    An embodied agent built on a language model goes to work with the weights it was given and keeps them for life. To get better, it needs more training, or reflection, memory, search or prompts that cost every step and are lost when the task changes. Editing weights by reasoning, weight-space programming, could end this, but has stayed with models that only reason or relied on a far larger commercial model. We introduce the self-upgrading embodied agent, to our knowledge the first that learns from its own experience by upgrading its own weights on the job, between its tasks, with no training, no gradient, no reward model, no second model, no test-time scaling and no harness or prompt engineering. By day a 27B agent works in a household environment. At night it reads its record, finds many of its steps wasted on replies that reach the token limit before any action, traces the habit to one direction in its hidden states, and rewrites one tensor of its weights. An agent that rewrites itself must first never break itself, so it is its own examiner: it tests every change against its unchanged self on practice tasks and keeps only what holds. When an edit holds, the next day it is a better agent, at the same cost per step: over thousands of held-out episodes, 48 fresh seeds a task, its one kept edit makes it complete significantly more tasks, in fewer steps, with fewer wasted and fewer tokens. This self-improvement is multi-round, stable and continual: through the nights that follow, the upgrade holds, without collapse. Of four sizes of its family, only the 27B agent does this. From here on, an embodied agent need not keep training and inference apart: as it works, it gathers its own experience and upgrades itself, with no separate pre-training or post-training and no human intervention. We believe this opens lifelong continual learning for robots: stable, continual, recursive self-improvement.
+    </details>
+
 🔹 [ToolSmith: An Automatic Tool-Generation Framework for Multimodal Search Agents](https://arxiv.org/abs/2611.31198)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2611.31198)
 - 💻 **Official Code:** [OpenVLHarness](https://github.com/uclanlp/OpenVLHarness)
@@ -137,6 +149,18 @@ Entries are grouped by topic; within each topic they are listed newest-first.
     <details>
     <summary>Expand</summary>
     Recent multimodal search agents use reasoning, vision, and live web search across many turns to answer questions beyond parametric knowledge by orchestrating a small library of hand-crafted search and visual tools. However, the library is laborious to create and maintain, and frozen when new query types, evidence formats, and failure modes are encountered in the wild. Human practitioners, by contrast, cope with insufficient tools by fashioning new ones from familiar parts and reusing them across tasks. Inspired by this, we propose ToolSmith, an automatic tool-generation framework that grows and reuses modules on top of a lean base tool library. We evaluate ToolSmith on three in-domain multimodal search benchmarks and ten out-of-domain benchmarks under a VLM-as-a-Judge protocol. ToolSmith consistently improves over the base library across deployed agents of varying scales, with larger backbones reaping greater gains, demonstrating the scalability of the approach. Our code and data are available at this https URL.
+    </details>
+
+🔹 [Harnesses That Improve Themselves: A Unifying Framework for Self-Improving Agent Harnesses](https://arxiv.org/abs/2611.22299)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2611.22299)
+- 👤 **Authors:** Deep Shah, Nehal Kathrotia
+- 🗓️ **Date:** 2026-11-17
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** A framework for self-improving agent harnesses: four editable runtime components and a diagnose-propose-validate-deploy loop; modular updates behind validation gates generalize better than full rewrites, with defenses against benchmark gaming.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Whether a foundation model succeeds as an autonomous agent depends as much on its runtime software as on its weights. This runtime, the agent harness, manages context and memory, steers multi-turn control, executes tool actions in sandboxes, and verifies work before stopping. Because models differ in how they use tools and how they fail, a static harness tuned for one model or task often stalls, wastes tokens, or regresses on another. This bottleneck has driven a shift from prompt tuning to self-improving agent harnesses: systems that inspect their own execution traces, separate runtime bugs from model limits, and rewrite their own code. We present a unifying architectural and design framework for self-improving agent harnesses. The framework pairs four editable runtime components (context and state, agent control, action interfaces, and verification and recovery) with a four-stage loop that diagnoses failures, proposes code patches, validates candidates, and deploys updates. Using this framework, we show how optimizers trace errors across long trajectories and discover reusable runtime mechanisms such as pre-stop verifiers, loop breakers, and persistent memory. We further show why full-harness rewrites overfit or break across modules, and how modular updates with validation gates generalize across models while bounding token cost. To keep self-modification safe, we establish practical defenses against recurring failure modes including prompt bloat, benchmark gaming, and evaluator tampering. Finally, experiments on SWE-bench Lite validate this framework, showing that gated modular evolution outperforms prompt reflection and full-harness rewrites across models and repositories at a fraction of the token cost.
     </details>
 
 🔹 [RSI-Opt: Recursive Self-Improvement Optimizer Agents For Model Training](https://arxiv.org/abs/2610.32026)
@@ -161,6 +185,31 @@ Entries are grouped by topic; within each topic they are listed newest-first.
     <details>
     <summary>Expand</summary>
     A coding agent that rewrites its own scaffold has to choose which proposed edit to expand before that edit has been evaluated, and the search then has to return one agent. Each run fits one linear readout on the parent's steering-split solve rate and eight coordinates of the proposed diff, from 96 scaffold edits labeled by four evaluations of a 16-instance fit split, and then freezes the coefficients. HumanEval+ reserves 48 instances as the steering split and Polyglot reserves 64. That split scores parents and keeps an archive of four nodes. Huxley-Gödel Machine selection draws a parent by Thompson sampling on the steering counts of nodes that have already been evaluated, and it expands the child that parent proposes. Every method then returns the earliest evaluated node whose steering-split solve count is maximal. The tables report the held-out score of that node on the other 100 HumanEval+ instances and the other 145 Polyglot instances, next to the root scaffold and the calibration edit with the highest fit-split label. Twelve runs of GPT-4o return a node at 87.0% on held-out HumanEval+, against 84.2% for the parent-rate ablation. On that split Huxley-Gödel Machine selection returns 85.1%, the root is at 81.2%, and the calibration-best edit is at 82.8%. On the same split Claude Sonnet 4.5 returns 86.6%, beside 86.5% for Huxley-Gödel Machine selection, 85.3% for the parent-rate ablation, and 85.1% for the calibration-best edit.
+    </details>
+
+🔹 [Harness^2: Recursive Agent Harnessing for an Open World](https://arxiv.org/abs/2610.14224)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2610.14224)
+- 👤 **Authors:** Ruiyao Xu, Yanfei Chen, Zhongying CuiZhu, Bhavana Dalvi Mishra, Yifei Ming, Han Yu, Rujun Han, Chen-Yu Lee, Tomas Pfister
+- 🗓️ **Date:** 2026-10-09
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Recursive harness improvement for open-world tasks without ground-truth verifiers: a contrastive propose-probe-compose step edits each task's harness, and experience from those edits updates a continual-improvement harness.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    LLM agents' capabilities depend not only on their underlying models but also on their execution harnesses. Recursive self-improvement (RSI) offers a promising approach to automatically evolve these harnesses. However, deploying RSI in open-world settings still faces two critical challenges. First, open-world tasks are typically unseen during the harness design phase and novel at test time, leaving no ground-truth verifiers to reliably guide online harness edits. Second, the RSI process remains highly task-specific and fails to generalize to novel scenarios. We introduce Harness^2, a plug-and-play, recursive agent harnessing framework that addresses these challenges through two connected levels of recursion. Task-level recursion refines the current task's harness using a contrastive Propose-Probe-Compose step that reliably guides edits without ground-truth verifiers, and can be scaled further via parallel or sequential recursion. Harnessing-level recursion then extracts experience from these edits to update a continual improvement harness, enabling the agent to better adapt to future tasks. Across three professional benchmarks and four model-harness configurations, a single step consistently improves GLM-5 and Gemini 3.5 Flash over their base harnesses, yielding gains of up to 11.5 points on WorkBuddy-Bench, 4.5 points on JobBench, and 11.8 percentage points on LAB, with further gains as the task-level recursion budget increases.
+    </details>
+
+🔹 [Multi-Task Self-Evolving Harnesses with the Agent as Its Own Optimizer](https://arxiv.org/abs/2609.38372)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2609.38372)
+- 💻 **Official Code:** [self-evolving-harness](https://github.com/xqkkk/self-evolving-harness)
+- 👤 **Authors:** Qiankai Xu
+- 🗓️ **Date:** 2026-09-29
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** The same frozen model solves tasks and then edits the harness it runs on, evolving across five domains with held-out and out-of-distribution checks; from a 49-line seed, the evolved harnesses match Claude Code and Codex on in-distribution benchmarks.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    A harness is the code around a language model agent that organizes prompts, calls tools, manages context, and controls execution. As models grow stronger, recent work has begun to let agents improve their own harnesses, a line of work known as self-evolving harnesses. In most existing methods, a separate proposer running on a human-designed harness modifies the solver's harness, and a separate harness is evolved for each benchmark. Real-world tasks come from many domains, so both the evolution and the evaluation of a harness should cover a diverse range of tasks. We propose a framework close to recursive self-improvement: the same frozen model, on the same version of the harness, first solves tasks as the solver and then, as the proposer, reads the complete run records and directly edits the harness that runs it. Each evolution batch draws tasks from five benchmarks in different domains. To measure generalization, training and held-out tasks are strictly separated, and we additionally evaluate on five out-of-distribution benchmarks not used in the first stage. The design borrows from deep learning training and has two stages, multi-task pretraining and continual training. Starting from a 49-line seed harness, the harnesses evolved by GLM-5.3 and GPT-5.6 Sol gain about 5 points on the in-distribution benchmarks. They are on par with Claude Code and Codex on these benchmarks, and the GPT-5.6 Sol harness is also on par with Codex on five out-of-distribution benchmarks. The weaker model of each family benefits less: GLM-5.3-Flash gains less than 2 points, and the harness evolved by GPT-5.6 Luna scores below the seed. Continued evolution on Claw-Eval in the second stage further improves GPT-5.6 Sol and GLM-5.3-Flash on its multimodal tasks. We also analyze where the gains come from and the mechanisms that emerged during evolution. Code: this https URL.
     </details>
 
 🔹 [AutoRef: Harness Optimization for Agentic Multi-Reference Image Generation](https://arxiv.org/abs/2609.35530)
@@ -201,6 +250,19 @@ Entries are grouped by topic; within each topic they are listed newest-first.
     An LLM agent's capability is largely magnified by its harness, namely the prompts, control flow, tooling, memory, and context management surrounding the frozen backbone model. Recent methods increasingly automate this process by iteratively proposing and selecting component-wise edits of an agent harness, practically establishing a form of recursive self-improvement (RSI) at the agent-system level. However, such recursive evolution may overfit by memorizing the training tasks, showing large in-distribution gains that shrink or even vanish on out-of-distribution benchmarks. We introduce Regularized Recursive Self-Improvement of Agent Harnesses (RRSI), which incorporates the principles of regularizations into harness self-improvement by constraining the evolution candidate proposal and selection. The proposer operates with a temporally annealed budget, limiting how many edits a candidate can bundle, and it encourages unexplored trajectories based on evolution history. The selector is equipped with a critic and a pruner: the critic screens benchmark-specific proposals, while the pruner, removes changes that are too small, too expensive, or no longer useful. Together these constraints favor reusable agent mechanisms over benchmark-specific ones or even noises. Across eight benchmarks spanning coding, agentic workspace and engineering design tasks, RRSI gains up to 14.1 points on the split it evolves against and up to 4.7 points on the five out-of-distribution benchmarks, while producing a harness that runs on 30% fewer policy tokens than the unregularized evolution. Code is available at this https URL and project page is this https URL.
     </details>
 
+🔹 [Meta$^n$: Recursive Self-Improvement through Emergent Depth](https://arxiv.org/abs/2608.24735)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2608.24735)
+- 💻 **Official Code:** [meta-n](https://github.com/minnesotanlp/meta-n)
+- 👤 **Authors:** Zae Myung Kim, Young-Jun Lee, Seungyeon Jwa, Dongyeop Kang
+- 🗓️ **Date:** 2026-08-25
+- 📑 **Publisher:** arXiv.org; accepted to NeurIPS 2026
+- 💡 **TL;DR:** Keeps one fixed meta-operation and applies it to its own products, so each layer reads the traces and code below it and writes the next; depth is set by convergence, and it beats prior self-improving agents on all eight benchmark families.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Self-improving LLM agents refine answers, not the process that produces those answers. Systems that add a meta-level hold that level fixed, and those that edit themselves must leave part of their own editing machinery untouched to stay stable, capping the meta-depth they realize at roughly two. We present Meta$^n$, which keeps the meta-operation fixed and recurses on its input instead. That operation, $\Omega$, is applied repeatedly to its own products, reading the traces of the solver stack below together with the code that produced them, then writing the next layer as a strategic pre-process and a library of callable helpers. Because $\Omega$ never changes, it cannot destabilize the system, and because its input strictly grows, each layer reasons from a higher vantage than the last. Depth is set by convergence rather than fixed in advance, and an evolutionary archive searches over layer chains. Across two backbones, Meta$^n$ outperforms prior self-improving agents on all eight benchmark families. The sharpest case is ARC-AGI-2, built to resist skill memorization, where it alone scores above zero. Ablations indicate that most of the gain from recursion comes from the conditioning each layer passes to the next, and distinct layer roles emerge with depth although no prompt prescribes them. Code available at this https URL
+    </details>
+
 🔹 [Mendel Gödel Machine: Recursive Self-Improving Coding Agents via Comparative Evolution](https://arxiv.org/abs/2608.07645)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2608.07645)
 - 👤 **Authors:** Changzhi Liu, Yilun Liu, Sikuan Yan, Volker Tresp, Yunpu Ma
@@ -223,6 +285,18 @@ Entries are grouped by topic; within each topic they are listed newest-first.
     <details>
     <summary>Expand</summary>
     Self-evolving skill systems promise to improve agents by turning execution feedback into persistent skill updates without changing the underlying model. Yet it remains unclear when further evolution helps, how successful and failed trajectories shape revision, and whether extra test-time computation can recover the same gains. To address these questions, we present a controlled evaluation framework across five benchmarks and three models. Our primary study contains 42 feedback runs across 14 supported model-benchmark settings. Within each setting, we hold the executor and optimizer configuration, revision procedure, validation rule, and round budget fixed, while varying only the feedback shown to the optimizer: successes and failures (Normal), failures only, or successes only. Evolution is sparse: only 55 of 388 candidates establish byte-distinct validation bests. Validation-based selection chooses an evolved skill in 11 of 14 settings, nine of which improve released-test performance. All 11 selections come from feedback conditions that include failed trajectories, although the relative ranking of Normal and Fail-only varies across settings. Validation and downstream evaluations on test, robustness, and transfer sometimes favor different feedback views. A broader SearchQA analysis covering eight models shows similarly sparse, feedback-dependent dynamics. In the GPT-5.5 test-time-scaling controls, oracle Parallel Sampling comes within 0.43 points of the evolved SearchQA skill but remains 30.96 points behind on SpreadsheetBench; Sequential Refinement recovers neither gain. Overall, persistent skill self-evolution is better understood as sparse, validation-filtered search with model- and benchmark-dependent returns, rather than steady improvement from additional rounds. The implementation is available at this https URL.
+    </details>
+
+🔹 [Recursive Harness Self-Improvement](https://arxiv.org/abs/2607.15524)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2607.15524)
+- 👤 **Authors:** Hyunin Lee, Jinglue Xu, Jeffrey Seely, Donghyun Lee, Matei Zaharia, Yujin Tang
+- 🗓️ **Date:** 2026-07-17
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Treats the harness as a prompt-level spec of the agent loop and refines it with pairwise feedback on its own revision history; a few iterations let low-effort agents beat the maximum reasoning-effort setting at up to 60% lower cost.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Under model--harness co-evolution, harnesses are not merely inference-time scaffolds but data-generating components whose execution traces can shape future foundation models. This motivates harness-in-the-loop learning: optimizing harnesses for both immediate agent performance and the quality of traces used for future model training. However, continually updating provider-built scaffolds is costly and labor-intensive. We therefore investigate whether optimizing user-constructed harnesses in a task-specific manner can improve execution-trace quality while remaining computationally lightweight and requiring only a few update iterations. To this end, we introduce Recursive Harness Self-Improvement (RHI), which represents the harness as a prompt-level specification of the agent loop and iteratively refines it using pairwise feedback over its own revision history. Across 30 synthetic machine-learning research tasks spanning quantitative finance, robotics, and pharmacy, a few RHI iterations suffice to substantially raise the performance ceiling of low-reasoning-effort agents, exceeding the corresponding maximum-reasoning-effort setting while reducing inference cost by up to 60%. We show that these gains arise primarily from improved task-specific context management through more effective inter-agent information flow rather than longer reasoning traces. Finally, we formalize this behavior as an information-theoretic hypothesis for RHI's implicit optimization objective, suggesting RHI as a practical algorithm for continual learning within the paradigm of model--harness co-evolution.
     </details>
 
 🔹 [MetaSkill-Evolve: Recursive Self-Improvement of LLM Agents via Two-Timescale Meta-Skill Evolution](https://arxiv.org/abs/2607.05297)
@@ -259,6 +333,18 @@ Entries are grouped by topic; within each topic they are listed newest-first.
     <details>
     <summary>Expand</summary>
     LLM agents are increasingly improved without weight updates by evolving a natural-language artifact, such as reflections, workflows, playbooks, cheatsheets, or optimized prompts, that conditions a frozen policy. Such methods are typically reported as wins on the single benchmark where they help. We study them apples-to-apples and surface a sharper picture. We introduce RSEA, a Recursive Self-Evolving Agent that carries a compact three-layer natural-language state: an imperative strategy, reusable skills, and a procedural playbook. Across generations, RSEA rewrites all three layers from its own trajectories and commits a candidate only if it does not regress on a disjoint held-out split, using a strict keep-better gate. Across four diverse benchmarks, ALFWorld, GAIA, τ-bench, and WebShop, and six faithful baselines, ReAct, Reflexion, GEPA, AWM, ACE, and Dynamic Cheatsheet, all evaluated on one shared local backbone, we find three main results. First, no artifact universally wins. RSEA is the strongest single-pass method on ALFWorld, reaching 69.3% compared with 64.6% for ReAct (McNemar (p=0.015)), and reaches 79.4% with retry, the best overall result. However, concrete-workflow induction, represented by AWM, is best on the strong-backbone tool-use tasks. Second, unguarded context evolution is high-variance and unsafe. Dynamic Cheatsheet, which curates context online without a held-out gate, is near-best on ALFWorld at 70.7%, yet collapses on WebShop, with a score of 0.14 compared with 0.43 for ReAct. Third, RSEA's strict held-out selection is what makes recursive self-evolution monotone-safe: it never significantly underperforms the base agent on any benchmark and falls back to vanilla ReAct when evolved context would hurt.
+    </details>
+
+🔹 [SIA: Self Improving AI with Harness & Weight Updates](https://arxiv.org/abs/2605.27276)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2605.27276)
+- 👤 **Authors:** Prannay Hebbar, Yogendra Manawat, Samuel Verboomen, Alesia Ivanova, Selvam Palanimalai, Kunal Bhatia, Vignesh Baskaran
+- 🗓️ **Date:** 2026-05-26
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** A feedback agent updates both the harness and the weights of a task agent; using both levers beats harness-only iteration on legal charge classification, GPU kernel optimization, and single-cell denoising.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Humans are the bottleneck in building and improving AI. Both the models and the agents that wrap them are written, tuned, and corrected by people. The long-horizon goal of an AI that can figure out how to improve itself remains open. Two largely disjoint research lines attack this bottleneck. The harness-update school has a meta-agent rewrite the scaffold of a task-specific agent (its tools, prompts, retry logic, and search procedure) while the model weights are held fixed. The test-time training school uses hand-written RL pipelines to update the model's own weights on task feedback while the harness is held fixed. These two silos operate in isolation. We propose SIA, a self-improving loop in which a language-model agent (the Feedback-Agent) updates both the harness and the weights of a task-specific agent. We evaluate across three contrasting domains: Chinese legal charge classification, low-level GPU kernel optimisation, and single-cell RNA denoising. Combining both levers outperforms scaffold iteration alone on all three benchmarks. SIA-W+H achieves 25.1% over prior SOTA on LawBench, 12.4% faster GPU kernels than prior SOTA (1,017 vs 1,161 {\mu}s), and 20.4% over prior SOTA on denoising. Harness updates make the model agentic, shaping how it searches and acts, while weight updates build the domain intuition that no prompt or scaffold can instil.
     </details>
 
 🔹 [Test-Time Learning with an Evolving Library](https://arxiv.org/abs/2605.14477)
@@ -421,6 +507,19 @@ Entries are grouped by topic; within each topic they are listed newest-first.
     The rapid advancement of large language models (LLMs) has significantly enhanced the capabilities of AI-driven agents across various tasks. However, existing agentic systems, whether based on fixed pipeline algorithms or pre-defined meta-learning frameworks, cannot search the whole agent design space due to the restriction of human-designed components, and thus might miss the globally optimal agent design. In this paper, we introduce Gödel Agent, a self-evolving framework inspired by the Gödel machine, enabling agents to recursively improve themselves without relying on predefined routines or fixed optimization algorithms. Gödel Agent leverages LLMs to dynamically modify its own logic and behavior, guided solely by high-level objectives through prompting. Experimental results on mathematical reasoning and complex agent tasks demonstrate that implementation of Gödel Agent can achieve continuous self-improvement, surpassing manually crafted agents in performance, efficiency, and generalizability.
     </details>
 
+🔹 [Automated Design of Agentic Systems](https://arxiv.org/abs/2408.08435)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2408.08435)
+- 💻 **Official Code:** [ADAS](https://github.com/ShengranHu/ADAS)
+- 👤 **Authors:** Shengran Hu, Cong Lu, Jeff Clune
+- 🗓️ **Date:** 2024-08-15
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Meta Agent Search: a meta agent programs new agents in code from a growing archive of past designs, discovering agentic systems that outperform hand-designed ones in coding, science, and math.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Researchers are investing substantial effort in developing powerful general-purpose agents, wherein Foundation Models are used as modules within agentic systems (e.g. Chain-of-Thought, Self-Reflection, Toolformer). However, the history of machine learning teaches us that hand-designed solutions are eventually replaced by learned solutions. We describe a newly forming research area, Automated Design of Agentic Systems (ADAS), which aims to automatically create powerful agentic system designs, including inventing novel building blocks and/or combining them in new ways. We further demonstrate that there is an unexplored yet promising approach within ADAS where agents can be defined in code and new agents can be automatically discovered by a meta agent programming ever better ones in code. Given that programming languages are Turing Complete, this approach theoretically enables the learning of any possible agentic system: including novel prompts, tool use, workflows, and combinations thereof. We present a simple yet effective algorithm named Meta Agent Search to demonstrate this idea, where a meta agent iteratively programs interesting new agents based on an ever-growing archive of previous discoveries. Through extensive experiments across multiple domains including coding, science, and math, we show that our algorithm can progressively invent agents with novel designs that greatly outperform state-of-the-art hand-designed agents. Importantly, we consistently observe the surprising result that agents invented by Meta Agent Search maintain superior performance even when transferred across domains and models, demonstrating their robustness and generality. Provided we develop it safely, our work illustrates the potential of an exciting new research direction toward automatically designing ever-more powerful agentic systems to benefit humanity.
+    </details>
+
 🔹 [Self-Taught Optimizer (STOP): Recursively Self-Improving Code Generation](https://arxiv.org/abs/2310.02304)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2310.02304)
 - 💻 **Official Code:** [stop](https://github.com/microsoft/stop)
@@ -432,6 +531,18 @@ Entries are grouped by topic; within each topic they are listed newest-first.
     <details>
     <summary>Expand</summary>
     Several recent advances in AI systems solve problems by providing a "scaffolding" program that structures multiple calls to language models (LMs) to generate better outputs. A scaffolding program is written in a programming language such as Python. In this work, we use a language-model-infused scaffolding program to improve itself. We start with a seed "improver" that improves an input program according to a given utility function by querying an LM several times and returning the best solution. We then run this seed improver to improve itself. Across a small set of downstream tasks, the resulting improved improver generates programs with significantly better performance than its seed improver. A variety of self-improvement strategies are proposed by the language model, including beam search, genetic algorithms, and simulated annealing. Since the language models themselves are not altered, this is not full recursive self-improvement. Nonetheless, it demonstrates that a modern language model, GPT-4 in our experiments, is capable of writing code that can call itself to improve itself. We consider concerns around the development of self-improving technologies and evaluate the frequency with which the generated code bypasses a sandbox.
+    </details>
+
+🔹 [Promptbreeder: Self-Referential Self-Improvement Via Prompt Evolution](https://arxiv.org/abs/2309.16797)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2309.16797)
+- 👤 **Authors:** Chrisantha Fernando, Dylan Banarse, Henryk Michalewski, Simon Osindero, Tim Rocktäschel
+- 🗓️ **Date:** 2023-09-28
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Evolves task prompts with LLM-written mutation prompts that are themselves evolved, a self-referential loop that beats Chain-of-Thought and Plan-and-Solve prompting on arithmetic and commonsense reasoning.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Popular prompt strategies like Chain-of-Thought Prompting can dramatically improve the reasoning abilities of Large Language Models (LLMs) in various domains. However, such hand-crafted prompt-strategies are often sub-optimal. In this paper, we present Promptbreeder, a general-purpose self-referential self-improvement mechanism that evolves and adapts prompts for a given domain. Driven by an LLM, Promptbreeder mutates a population of task-prompts, and subsequently evaluates them for fitness on a training set. Crucially, the mutation of these task-prompts is governed by mutation-prompts that the LLM generates and improves throughout evolution in a self-referential way. That is, Promptbreeder is not just improving task-prompts, but it is also improving the mutationprompts that improve these task-prompts. Promptbreeder outperforms state-of-the-art prompt strategies such as Chain-of-Thought and Plan-and-Solve Prompting on commonly used arithmetic and commonsense reasoning benchmarks. Furthermore, Promptbreeder is able to evolve intricate task-prompts for the challenging problem of hate speech classification.
     </details>
 
 ### Agentic Test-Time Scaling
@@ -503,6 +614,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 🔹 [FS-Researcher: Test-Time Scaling for Long-Horizon Research Tasks with File-System-Based Agents](https://arxiv.org/abs/2602.01566)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2602.01566)
+- 💻 **Official Code:** [FS-Researcher](https://github.com/Ignoramus0817/FS-Researcher)
 - 👤 **Authors:** Chiwei Zhu, Benfeng Xu, Mingxuan Du, Shaohan Wang, Xiaorui Wang, Zhendong Mao, Yongdong Zhang
 - 🗓️ **Date:** 2026-02-02
 - 📑 **Publisher:** arXiv.org
@@ -564,6 +676,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 🔹 [Trae Agent: An LLM-based Agent for Software Engineering with Test-time Scaling](https://arxiv.org/abs/2507.23370)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2507.23370)
+- 💻 **Official Code:** [trae-agent](https://github.com/bytedance/trae-agent)
 - 👤 **Authors:** Pengfei Gao, Zhao Tian, Xiangxin Meng, Xinchen Wang, Ruida Hu, Yuanan Xiao, Yizhou Liu, Zhao Zhang, Junjie Chen, Cuiyun Gao, Yun Lin, Yingfei Xiong, Chao Peng, Xia Liu
 - 🗓️ **Date:** 2025-07-31
 - 📑 **Publisher:** arXiv.org
@@ -624,6 +737,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 🔹 [Visual Test-time Scaling for GUI Agent Grounding](https://arxiv.org/abs/2505.00684)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2505.00684)
+- 💻 **Official Code:** [RegionFocus](https://github.com/tiangeluo/RegionFocus)
 - 👤 **Authors:** Tiange Luo, Lajanugen Logeswaran, Justin Johnson, Honglak Lee
 - 🗓️ **Date:** 2025-05-01
 - 📑 **Publisher:** arXiv.org
@@ -648,6 +762,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 🔹 [Thinking Longer, Not Larger: Enhancing Software Engineering Agents via Scaling Test-Time Compute](https://arxiv.org/abs/2503.23803)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2503.23803)
+- 💻 **Official Code:** [SWE-Reasoner](https://github.com/yingweima2022/SWE-Reasoner)
 - 👤 **Authors:** Yingwei Ma, Binhua Li, Yihong Dong, Xue Jiang, Rongyu Cao, Jue Chen, Fei Huang, Yongbin Li
 - 🗓️ **Date:** 2025-03-31
 - 📑 **Publisher:** International Conference on Automated Software Engineering
@@ -869,6 +984,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 🔹 [Process Reward Models That Think](https://arxiv.org/abs/2504.16828)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2504.16828)
+- 💻 **Official Code:** [ThinkPRM](https://github.com/mukhal/ThinkPRM)
 - 👤 **Authors:** Muhammad Khalifa, Rishabh Agarwal, Lajanugen Logeswaran, Jaekyeom Kim, Hao Peng, Moontae Lee, Honglak Lee, Lu Wang
 - 🗓️ **Date:** 2025-04-23
 - 📑 **Publisher:** arXiv.org
@@ -929,6 +1045,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 🔹 [When To Solve, When To Verify: Compute-Optimal Problem Solving and Generative Verification for LLM Reasoning](https://arxiv.org/abs/2504.01005)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2504.01005)
+- 💻 **Official Code:** [sc-genrm-scaling](https://github.com/nishadsinghi/sc-genrm-scaling)
 - 👤 **Authors:** Nishad Singhi, Hritik Bansal, Arian Hosseini, Aditya Grover, Kai-Wei Chang, Marcus Rohrbach, Anna Rohrbach
 - 🗓️ **Date:** 2025-04-01
 - 📑 **Publisher:** arXiv.org
@@ -1013,6 +1130,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 🔹 [rStar-Math: Small LLMs Can Master Math Reasoning with Self-Evolved Deep Thinking](https://arxiv.org/abs/2501.04519)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2501.04519)
+- 💻 **Official Code:** [rStar](https://github.com/microsoft/rStar)
 - 👤 **Authors:** Xinyu Guan, L. Zhang, Yifei Liu, Ning Shang, Youran Sun, Yi Zhu, Fan Yang, Mao Yang
 - 🗓️ **Date:** 2025-01-08
 - 📑 **Publisher:** arXiv.org
@@ -1025,6 +1143,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 🔹 [Outcome-Refining Process Supervision for Code Generation](https://arxiv.org/abs/2412.15118)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2412.15118)
+- 💻 **Official Code:** [ORPS](https://github.com/zhuohaoyu/ORPS)
 - 👤 **Authors:** Zhuohao Yu, Weizheng Gu, Yidong Wang, Zhengran Zeng, Jindong Wang, Wei Ye, Shi-Bo Zhang
 - 🗓️ **Date:** 2024-12-19
 - 📑 **Publisher:** arXiv.org
@@ -1049,6 +1168,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 🔹 [Forest-of-Thought: Scaling Test-Time Compute for Enhancing LLM Reasoning](https://arxiv.org/abs/2412.09078)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2412.09078)
+- 💻 **Official Code:** [Forest-of-Thought](https://github.com/iamhankai/Forest-of-Thought)
 - 👤 **Authors:** Zhenni Bi, Kai Han, Chuanjian Liu, Yehui Tang, Yunhe Wang
 - 🗓️ **Date:** 2024-12-12
 - 📑 **Publisher:** arXiv.org
@@ -1061,6 +1181,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 🔹 [Scaling Inference-Time Search with Vision Value Model for Improved Visual Comprehension](https://arxiv.org/abs/2412.03704)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2412.03704)
+- 💻 **Official Code:** [VisVM](https://github.com/si0wang/VisVM)
 - 👤 **Authors:** Wang Xiyao, Zhengyuan Yang, Linjie Li, Hongjin Lu, Yuancheng Xu, Lin Chung-Ching Lin, Lin Kevin, Furong Huang, Lijuan Wang
 - 🗓️ **Date:** 2024-12-04
 - 📑 **Publisher:** arXiv.org
@@ -1169,6 +1290,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 🔹 [Tree of Thoughts: Deliberate Problem Solving with Large Language Models](https://arxiv.org/abs/2305.10601)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2305.10601)
+- 💻 **Official Code:** [tree-of-thought-llm](https://github.com/princeton-nlp/tree-of-thought-llm)
 - 👤 **Authors:** Shunyu Yao, Dian Yu, Jeffrey Zhao, Izhak Shafran, T. Griffiths, Yuan Cao, Karthik Narasimhan
 - 🗓️ **Date:** 2023-05-17
 - 📑 **Publisher:** Neural Information Processing Systems
@@ -1454,6 +1576,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 🔹 [CTTS: Collective Test-Time Scaling](https://arxiv.org/abs/2508.03333)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2508.03333)
+- 💻 **Official Code:** [CTTS-MM](https://github.com/magent4aci/CTTS-MM)
 - 👤 **Authors:** Zhende Song, Shengji Tang, Peng Ye, Jiayuan Fan, Tao Chen
 - 🗓️ **Date:** 2025-08-05
 - 📑 **Publisher:** arXiv.org
@@ -1478,6 +1601,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 🔹 [TestNUC: Enhancing Test-Time Computing Approaches and Scaling through Neighboring Unlabeled Data Consistency](https://arxiv.org/abs/2502.19163)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2502.19163)
+- 💻 **Official Code:** [TestNUC](https://github.com/HenryPengZou/TestNUC)
 - 👤 **Authors:** Henry Peng Zou, Zhengyao Gu, Yue Zhou, Yankai Chen, Weizhi Zhang, Liancheng Fang, Yibo Wang, Yangning Li, Kay Liu, Philip S. Yu
 - 🗓️ **Date:** 2025-02-26
 - 📑 **Publisher:** Annual Meeting of the Association for Computational Linguistics
@@ -1490,6 +1614,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 🔹 [S*: Test Time Scaling for Code Generation](https://arxiv.org/abs/2502.14382)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2502.14382)
+- 💻 **Official Code:** [SkyThought](https://github.com/NovaSky-AI/SkyThought)
 - 👤 **Authors:** Dacheng Li, Shiyi Cao, Chengkun Cao, Xiuyu Li, Shangyin Tan, Kurt Keutzer, Jiarong Xing, Joseph Gonzalez, Ion Stoica
 - 🗓️ **Date:** 2025-02-20
 - 📑 **Publisher:** arXiv.org
@@ -1602,6 +1727,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 🔹 [s1: Simple test-time scaling](https://arxiv.org/abs/2501.19393)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2501.19393)
+- 💻 **Official Code:** [s1](https://github.com/simplescaling/s1)
 - 👤 **Authors:** Niklas Muennighoff, Zitong Yang, Weijia Shi, Xiang Lisa Li, Fei-Fei Li, Hanna Hajishirzi, Luke S. Zettlemoyer, Percy Liang, Emmanuel J. Candes, Tatsunori Hashimoto
 - 🗓️ **Date:** 2025-01-31
 - 📑 **Publisher:** arXiv.org
@@ -1690,6 +1816,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 🔹 [Stop When Reasoning Converges: Semantic-Preserving Early Exit for Reasoning Models](https://arxiv.org/abs/2605.17672)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2605.17672)
+- 💻 **Official Code:** [PUMA](https://github.com/giovanni-vaccarino/PUMA)
 - 👤 **Authors:** Dehai Min, Giovanni Vaccarino, Huiyi Chen, Yongliang Wu, Gal Yona, Lu Cheng
 - 🗓️ **Date:** 2026-05-17
 - 📑 **Publisher:** arXiv.org
@@ -1762,6 +1889,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 🔹 [MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention](https://arxiv.org/abs/2506.13585)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2506.13585)
+- 💻 **Official Code:** [MiniMax-M1](https://github.com/MiniMax-AI/MiniMax-M1)
 - 👤 **Authors:** MiniMax Aili Chen, Aonian Li, Bangwei Gong, Binyang Jiang, Bo Fei, Bo Yang, Boji Shan, Changqing Yu, Chao Wang, Cheng Zhu, Chengjun Xiao, Chengyu Du, Chi Zhang, Chu Qiao, Chunhao Zhang, Chunhui Du, Congchao Guo, Da Chen, Deming Ding, Dianjun Sun, Dong Li, Enwei Jiao, Haigang Zhou, Haimo Zhang, Han Ding, Haohai Sun, Haoyu Feng, Huaiguang Cai, Haichao Zhu, Jian Sun, Jiaqi Zhuang, Jiaren Cai, Jiayuan Song, Jin Zhu, Jingyang Li, Jinhao Tian, Jinli Liu, Junhao Xu, Junjie Yan, Junteng Liu, Junxian He, Kaiyi Feng, Ke Yang, Ke Xiao, Le Han, Leyang Wang, Lian-Chun Yu, Li Feng, Lin Li, Lin Zheng, Linge Du, Lingyu Yang, Lunbin Zeng, Ming-Yuan Yu, Mingliang Tao, Mingyuan Chi, Mozhi Zhang, Mujie Lin, Nan Hu, Nongyu Di, Peng Gao, Pengfei Li, Pengyu Zhao, Qibing Ren, Qidi Xu, Qile Li, Qin Wang, Rong Tian, Ruitao Leng, Shaoxiang Chen, Shaoyu Chen, Shengmin Shi, Shitong Weng, Shuchang Guan, Shu Yu, Sichen Li, S. Zhu, Tengfei Li, Tian-Yi Cai, Tianrun Liang, Weiyu Cheng, Weize Kong, Wenkai Li, X. Chen, Xiangjun Song, Xiao Luo, Xiao Su, Xiaobo Li, Xiaodong Han, Xinzhu Hou, Xuan Lu, Xun Zou, Xuyang Shen, Yan Gong, Yan Ma, Yang Wang, Yiqi Shi, Yiran Zhong, Yonghong Duan, Yongxiang Fu, Yong Hu, Yu Gao, Yuanxiang Fan, Yufeng Yang, Yuhao Li, Yulin Hu, Yunan Huang, Yunji Li, Yun-Wei Xu, Yuxin Mao, Yuxuan Shi, Yuze Wenren, Zehan Li, Ze-Miao Li, Zhanxu Tian, Zhen-kun Zhu, Zhenhua Fan, Zhenzhen Wu, Zhichao Xu, Zhihang Yu, Zhiheng Lyu, Zhuo Jiang, Zi Gao, Zijia Wu, Zijian Song, Zijun Sun
 - 🗓️ **Date:** 2025-06-16
 - 📑 **Publisher:** arXiv.org
@@ -1858,6 +1986,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 🔹 [SpecReason: Fast and Accurate Inference-Time Compute via Speculative Reasoning](https://arxiv.org/abs/2504.07891)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2504.07891)
+- 💻 **Official Code:** [specreason](https://github.com/ruipeterpan/specreason)
 - 👤 **Authors:** Rui Pan, Yinwei Dai, Zhihao Zhang, Gabriele Oliaro, Zhihao Jia, Ravi Netravali
 - 🗓️ **Date:** 2025-04-10
 - 📑 **Publisher:** arXiv.org
@@ -1930,6 +2059,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 🔹 [Efficiently Scaling LLM Reasoning with Certaindex](https://arxiv.org/abs/2412.20993)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2412.20993)
+- 💻 **Official Code:** [Dynasor](https://github.com/hao-ai-lab/Dynasor)
 - 👤 **Authors:** Yichao Fu, Junda Chen, Siqi Zhu, Zheyu Fu, Zhongdongming Dai, Yonghao Zhuang, Yian Ma, Aurick Qiao, Tajana Rosing, Ion Stoica, Hao Zhang
 - 🗓️ **Date:** 2024-12-30
 - 📑 **Publisher:** arXiv.org
@@ -1954,6 +2084,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 🔹 [Palu: KV-Cache Compression with Low-Rank Projection](https://arxiv.org/abs/2407.21118)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2407.21118)
+- 💻 **Official Code:** [Palu](https://github.com/shadowpa0327/Palu)
 - 👤 **Authors:** Chi-Chih Chang, Wei-Cheng Lin, Chien-Yu Lin, Chong-Yan Chen, Yu-Fang Hu, Pei-Shuo Wang, N. Huang, Luis Ceze, Mohamed S. Abdelfattah, Kai-Chiang Wu
 - 🗓️ **Date:** 2024-07-30
 - 📑 **Publisher:** International Conference on Learning Representations
@@ -2018,6 +2149,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 🔹 [TTRL: Test-Time Reinforcement Learning](https://arxiv.org/abs/2504.16084)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2504.16084)
+- 💻 **Official Code:** [TTRL](https://github.com/PRIME-RL/TTRL)
 - 👤 **Authors:** Yuxin Zuo, Kaiyan Zhang, Shang Qu, Li Sheng, Xuekai Zhu, Biqing Qi, Youbang Sun, Ganqu Cui, Ning Ding, Bowen Zhou
 - 🗓️ **Date:** 2025-04-22
 - 📑 **Publisher:** arXiv.org
@@ -2054,6 +2186,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 🔹 [o1-Coder: an o1 Replication for Coding](https://arxiv.org/abs/2412.00154)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2412.00154)
+- 💻 **Official Code:** [O1-CODER](https://github.com/ADaM-BJTU/O1-CODER)
 - 👤 **Authors:** Yuxiang Zhang, Shangxi Wu, Yuqi Yang, Jiangming Shu, Jinlin Xiao, Chao Kong, Jitao Sang
 - 🗓️ **Date:** 2024-11-29
 - 📑 **Publisher:** arXiv.org
@@ -2114,6 +2247,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 🔹 [ReST-MCTS*: LLM Self-Training via Process Reward Guided Tree Search](https://arxiv.org/abs/2406.03816)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2406.03816)
+- 💻 **Official Code:** [ReST-MCTS](https://github.com/THUDM/ReST-MCTS)
 - 👤 **Authors:** Dan Zhang, Sining Zhoubian, Yisong Yue, Yuxiao Dong, Jie Tang
 - 🗓️ **Date:** 2024-06-06
 - 📑 **Publisher:** arXiv.org
@@ -2126,6 +2260,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 🔹 [Monte Carlo Tree Search Boosts Reasoning via Iterative Preference Learning](https://arxiv.org/abs/2405.00451)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2405.00451)
+- 💻 **Official Code:** [MCTS-DPO](https://github.com/YuxiXie/MCTS-DPO)
 - 👤 **Authors:** Yuxi Xie, Anirudh Goyal, Wenyue Zheng, Min-Yen Kan, T. Lillicrap, Kenji Kawaguchi, Michael Shieh
 - 🗓️ **Date:** 2024-05-01
 - 📑 **Publisher:** arXiv.org
@@ -2176,6 +2311,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 🔹 [DriftLite: Lightweight Drift Control for Inference-Time Scaling of Diffusion Models](https://arxiv.org/abs/2509.21655)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2509.21655)
+- 💻 **Official Code:** [DriftLite](https://github.com/yinuoren/DriftLite)
 - 👤 **Authors:** Yinuo Ren, Wenhao Gao, Lexing Ying, Grant M. Rotskoff, Jiequn Han
 - 🗓️ **Date:** 2025-09-25
 - 📑 **Publisher:** International Conference on Learning Representations
@@ -2272,6 +2408,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 🔹 [A General Framework for Inference-time Scaling and Steering of Diffusion Models](https://arxiv.org/abs/2501.06848)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2501.06848)
+- 💻 **Official Code:** [Fk-Diffusion-Steering](https://github.com/zacharyhorvitz/Fk-Diffusion-Steering)
 - 👤 **Authors:** Raghav Singhal, Zachary Horvitz, Ryan Teehan, Mengye Ren, Zhou Yu, Kathleen McKeown, Rajesh Ranganath
 - 🗓️ **Date:** 2025-01-12
 - 📑 **Publisher:** arXiv.org
@@ -2283,6 +2420,18 @@ Entries are grouped by topic; within each topic they are listed newest-first.
     </details>
 
 ### Domain-Specific Applications
+
+🔹 [Recursive Self-Improvement LLM Agents for Inverter Dynamic Model Identification](https://arxiv.org/abs/2609.14260)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2609.14260)
+- 👤 **Authors:** Jie Feng, Xiaoyang Wang, Xin Chen, Yuanyuan Shi
+- 🗓️ **Date:** 2026-09-13
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Position paper: an RSI program-evolution agent (adapted from ThetaEvolve) searches block-diagram models of inverter controls, fit to measured admittance data, to identify hidden inverter dynamics for grid operators.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    This is a position paper. We demonstrate that recursive self-improvement (RSI) large language model (LLM) agents are a natural search engine for dynamic model identification of inverter-based resources (IBRs) whose internal controls are often proprietary and hidden from grid operators. White-box models provide physical transparency but require vendor disclosure; black-box models avoid this requirement but sacrifice interpretability; and existing grey-box approaches, including sparse and symbolic regression, are poorly suited to discovering feedback control architectures or incorporating control-engineering priors. Our position is that this gap can be alleviated by (1) restricting the search space to a typed vocabulary of standard control modules, including PI controllers, phase-locked loops (PLLs), low-pass filters, etc., composed under block-diagram grammar rules, and (2) using an RSI LLM agent to perform program search over candidate block-diagram models, guided by measured frequency-domain admittance data at the point of common coupling (PCC), while fitting the free parameters of each candidate by nonlinear least squares. We instantiate this position by adapting ThetaEvolve, an open-source program-evolution framework supporting in-context evolution and test-time learning, to inverter model discovery. In a proof-of-concept study on a grid-following (GFL) inverter benchmark, the RSI loop reduces the normalized root mean square error (NRMSE) of a naive open-loop model from 0.470 to 0.0435 and identifies a 15-module closed-loop structure that closely resembles the hidden ground-truth GFL controller.
+    </details>
 
 🔹 [AutoNumerics: An Autonomous, PDE-Agnostic Multi-Agent Pipeline for Scientific Computing](https://arxiv.org/abs/2602.17607)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2602.17607)
@@ -2504,6 +2653,18 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 ### Benchmarks and Analysis
 
+🔹 [RoboRSIBench: Benchmarking Recursive Self-Improvement in Embodied Agents](https://arxiv.org/abs/2612.25122)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2612.25122)
+- 👤 **Authors:** Weiye Hu, Baijun Chen, Zhangzheng Tu, Chen Jing, Zeming Yang, Zihuan Peng, Zanxin Chen, Yuhao Wang, Shengfang Zhai, Zihan Yang, Jiaheng Zhang, Mingyu Ding, Weinan Zhang, Xiaokang Yang, Yao Mu
+- 🗓️ **Date:** 2026-12-15
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Benchmark of 30 simulated manipulation tasks in a skill-dependency graph, with a practice-then-exam protocol that separates transferable skill growth from memorizing one practiced task.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Foundation models enable embodied agents to improve through physical interaction by iteratively refining their own code, skills, or memory -- a capability known as recursive self-improvement (RSI). However, rising success rates on a repeatedly practiced task can reflect narrow trajectory memorization rather than generalizable competence. To separate transferable capability growth from single-task overfitting, we introduce RoboRSIBench, a benchmark and evaluation framework for embodied RSI. Built on continuous simulation environments, RoboRSIBench comprises 30 dynamic, time-critical, and mobile manipulation tasks across kitchen, biological laboratory, and supermarket domains, organized into a three-tier skill-dependency directed acyclic graph (DAG) with fine-grained physical verification. Under a two-stage Playground-Exam protocol, agents allocate a 6,000-control-step practice budget with graded reset feedback, freeze updated experience as versioned snapshots, and undergo isolated single-attempt evaluation. By contrasting Zero-Shot, Direct Practice, and DAG Transfer across two representative RSI agents -- EmbodiedEvo and RPent -- RoboRSIBench reveals when autonomous practice produces reusable skills versus brittle specialization. Project page: this https URL.
+    </details>
+
 🔹 [SciΠvot: Benchmarking Principal-Investigator Judgment at Pivotal Moments of Scientific AutoResearch Agents](https://arxiv.org/abs/2610.21082)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2610.21082)
 - 💻 **Official Code:** [SciPIvot](https://github.com/AutoResearch-Factory/SciPIvot)
@@ -2515,6 +2676,30 @@ Entries are grouped by topic; within each topic they are listed newest-first.
     <details>
     <summary>Expand</summary>
     Large language model (LLM) agents can keep scientific experiments running for months with little human supervision, but reliable autonomous research also requires scientific judgment. Evaluating scientific judgment is difficult because research decisions are open-ended and depend on project context. We construct Sci$\Pi$vot, a 248-case benchmark of scientific judgment based on human corrections. The benchmark draws on records from six months of research in which senior researchers ran LLM agents on 26 projects across six scientific fields and repeatedly intervened to correct the agents' research judgments. In each case, an agent chooses between the original LLM plan and the human-corrected alternative, using only the project record available before the correction as context. We compare LLM and human performance and examine the effects of reasoning effort, access to the project record, and reconsideration. At medium reasoning effort with the project record, models systematically prefer the original LLM plan over the human-corrected alternative. Four of five frontier models perform below chance on the selected cases. The highest accuracy in the project condition across the tested models and reasoning effort settings is 63.5%, compared with 73.4% for fresh researchers. At medium effort, every model achieves lower accuracy with the project record than without it, and reconsideration does not consistently improve overall accuracy. Even with a human-corrected alternative available, frontier models struggle with the selected research decisions, while Sci$\Pi$vot supports systematic evaluation of scientific judgment for LLM agents.
+    </details>
+
+🔹 [EvoHarnessBench: Can Your Agents Keep Pace with an Evolving Harness?](https://arxiv.org/abs/2609.04280)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2609.04280)
+- 👤 **Authors:** Zixuan Ke, Vaidehi Patil, Haizhou Shi, Yang Li, Ye Liu, Sarath Shekkizhar, Anurag Koul, Jiayu Wang, Xuan Phi Nguyen, Semih Yavuz, Mohit Bansal, Shafiq Joty
+- 🗓️ **Date:** 2026-09-03
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Benchmark where an agent's tools, skills, and sub-agents change over 17 staged streams; adding capabilities can break previously solved tasks, and self-evolving adaptation helps inconsistently.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Modern LLM-based agents operate through a harness of tools, reusable skills, and specialist agents that shapes what they observe and what they can do. In practice, this harness continually evolves as new capabilities are added. We introduce EvoHarnessBench, a benchmark for evaluating agents under controlled harness evolution across three axes (tools, skills, and agents). Unlike existing continual-learning benchmarks for agents, which typically place non-stationarity (i.e., what changes over time) in the task stream while keeping the harness fixed, EvoHarnessBench places non-stationarity in the externally supplied harness itself. It contains 17 multi-stage harness streams constructed deterministically from verifier-based benchmarks, comprising 802 tasks, 520 tools, 42 skills, and 62 agents. We evaluate two complementary settings corresponding to the central challenges of harness evolution: deployment evaluation, which isolates retention of previously accessible competence as the harness expands, and self-evolving adaptation evaluation, which tests whether accumulated experience remains useful as new capabilities are introduced. Our results reveal three persistent gaps. First, harness expansion alone can degrade performance on previously solved tasks, producing harness-induced forgetting. Second, gains from self-evolving adaptation remain inconsistent across stages of harness evolution, capability axes, and environments. Third, retention and adaptation can pull in different directions: preserving earlier competence does not necessarily improve adaptation to newly introduced capabilities, and vice versa. These results establish harness evolution as a distinct challenge for building agents that can keep pace with an evolving harness while preserving previously effective behavior.
+    </details>
+
+🔹 [Rethinking the Evaluation of Harness Evolution for Agents](https://arxiv.org/abs/2607.12227)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2607.12227)
+- 👤 **Authors:** Yike Wang, Huaisheng Zhu, Zhengyu Hu, Yige Yuan, Zhengyu Chen, Shakti Senthil, Hannaneh Hajishirzi, Yulia Tsvetkov, Noah A. Smith, Pradeep Dasigi, Teng Xiao
+- 🗓️ **Date:** 2026-07-14
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Under matched budgets and held-out tasks, automatic harness evolution does not beat simple test-time scaling on Terminal-Bench 2.1, but it helps on long-horizon games such as ARC-AGI-3.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Harness evolution is an iterative search procedure that repeatedly evaluates and revises candidate harnesses used for LLM agents using task feedback. We revisit the evaluation of such automatic harness evolution procedures and identify two fundamental issues in the protocol. First, prior work does not compare these approaches with simple task-level search baselines under matched feedback and inference budgets. Second, prior work searches for harness configurations using verification signals (e.g., unit test cases) drawn from the same benchmarks on which it reports the final performance of the evolved harnesses, violating the standard separation between training and test data. To address this, we compare automatic harness evolution with simple test-time scaling and discovery baselines under comparable feedback and inference budgets, and evaluate evolved harnesses on held-out tasks to assess generalization. Following prior work, we experiment on Terminal-Bench 2.1 and find that automatic harness evolution fails to outperform simple test-time scaling methods both with and without test cases, and exhibits limited generalization. However, we find that long-horizon games are a promising setting for automatic harness evolution, as they are difficult enough to leave headroom, rely heavily on adaptation to out-of-distribution dynamics, and provide granular feedback by design. In these settings, task-specific harness evolution improves over the search baseline by 80% on ARC-AGI-3 and by 11% on EdgeBench games under matched budgets. Together, these findings highlight the need for matched-budget baselines and held-out evaluation to distinguish genuine harness improvements from benchmark-specific search and overfitting, and point to a more careful characterization of when automatic harness evolution is actually useful. Our code is available at this https URL.
     </details>
 
 🔹 [Test-Time Scaling Makes Overtraining Compute-Optimal](https://arxiv.org/abs/2604.01411)
@@ -2531,6 +2716,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 🔹 [Benchmark Test-Time Scaling of General LLM Agents](https://arxiv.org/abs/2602.18998)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2602.18998)
+- 💻 **Official Code:** [General-AgentBench](https://github.com/cxcscmu/General-AgentBench)
 - 👤 **Authors:** Xiaochuan Li, Ryan Ming, P. Setlur, Abhijay Paladugu, Andy Tang, Hao Kang, Shuai Shao, Rong Jin, Chenyan Xiong
 - 🗓️ **Date:** 2026-02-22
 - 📑 **Publisher:** arXiv.org
@@ -2618,6 +2804,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 🔹 [Rethinking the Role of Prompting Strategies in LLM Test-Time Scaling: A Perspective of Probability Theory](https://arxiv.org/abs/2505.10981)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2505.10981)
+- 💻 **Official Code:** [rethinking_prompting](https://github.com/MraDonkey/rethinking_prompting)
 - 👤 **Authors:** Yexiang Liu, Zekun Li, Zhi Fang, Nan Xu, Ran He, Tieniu Tan
 - 🗓️ **Date:** 2025-05-16
 - 📑 **Publisher:** Annual Meeting of the Association for Computational Linguistics
@@ -2690,6 +2877,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 🔹 [Bag of Tricks for Inference-time Computation of LLM Reasoning](https://arxiv.org/abs/2502.07191)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2502.07191)
+- 💻 **Official Code:** [benchmark_inference_time_computation_LLM](https://github.com/usail-hkust/benchmark_inference_time_computation_LLM)
 - 👤 **Authors:** Fan Liu, WenShuo Chao, Naiqiang Tan, Hao Liu
 - 🗓️ **Date:** 2025-02-11
 - 📑 **Publisher:** arXiv.org
@@ -2750,6 +2938,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 🔹 [O1 Replication Journey: A Strategic Progress Report - Part 1](https://arxiv.org/abs/2410.18982)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2410.18982)
+- 💻 **Official Code:** [O1-Journey](https://github.com/GAIR-NLP/O1-Journey)
 - 👤 **Authors:** Yiwei Qin, Xuefeng Li, Haoyang Zou, Yixiu Liu, Shijie Xia, Zhen Huang, Yixin Ye, Weizhe Yuan, Hector Liu, Yuanzhi Li, Pengfei Liu
 - 🗓️ **Date:** 2024-10-08
 - 📑 **Publisher:** arXiv.org
@@ -2793,15 +2982,41 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 - 📑 **Publisher:** Figshare (DOI: 10.6084/m9.figshare.35397742)
 - 💡 **TL;DR:** 250-page survey reviewing 670 works through Dec 2026 under a unified recurrent-operator framework separating computational depth from unique parameters—covering theory, architectures (Huginn, Ouro, MoR, Looped-MoE), adaptive halting, serving rooflines/KV codecs, 5 cross-modal domains, and variable-depth safety.
 
-🔹 [The Agent Loop: A Survey of Control Strategies, Skills, and Harnesses for LLM Agents](https://ssrn.com/abstract=7186738)
-- 👤 **Authors:** Jungseob Lee, Chanjun Park
-- 🗓️ **Date:** 2026-08
-- 📑 **Publisher:** SSRN
-- 💡 **TL;DR:** Surveys LLM agents through their control loop: loop paradigms, trained loops, termination/verification mechanics, skills, and harnesses, with negative results given equal weight.
+🔹 [Self-Evolving Coding Agents](https://arxiv.org/abs/2608.03392)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2608.03392)
+- 👤 **Authors:** Hao Zhou, Haichuan Hu, Tianyu Luo, Ye Shang, Chunrong Fang, Zhenyu Chen, Liang Xiao, Quanjun Zhang
+- 🗓️ **Date:** 2026-08-04
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Survey of coding agents that update their framework, memory, skills, tools, workflow, or context from past coding interactions, organized by what evolves, when, and which code signals drive it.
 - 📝 **Abstract:**
     <details>
     <summary>Expand</summary>
-    Every LLM agent, beneath its framework and its prompts, runs a loop: it observes, decides, acts, and observes again until it stops. This survey takes that agent loop, not the model in isolation, as its unit of analysis, on the argument that the properties practitioners actually care about, cost, reliability, and safety, are decided by the loop rather than by the model alone. We organize the field around control: the loop paradigms that shape reasoning, action, and search; the trained loops that absorb control into model weights through agentic reinforcement learning; the mechanics of termination, verification, context management, and recovery that govern any loop; the skills that externalize the loop's competence into portable, reusable procedure; the harnesses that instantiate it; and the evaluation and safety problems it creates. One thesis runs throughout: the loop is being pulled in two directions at once, internalized into weights and externalized into skills and harnesses. These are not rivals but partially inter-convertible realizations of a single control structure, so the organizing question is not which wins but who owns the loop, and what each choice costs in reliability, transparency, and safety. Throughout, we give documented negative results the same weight as the positive claims: on intrinsic self-correction, on elaborate agents versus simple pipelines, on the reliability cost of longer loops, and on the harness confound in evaluation, supported with small controlled experiments of our own. A continuously updated companion repository, indexing every cited paper by section alongside the open-source artifacts we survey, is available at https://github.com/js-lee-AI/awesome-agent-loop-papers.
+    Large language models are increasingly embedded in software engineering workflows as coding agents that can inspect repositories, invoke tools, execute tests, debug failures, and generate patches. Yet most existing coding agents remain largely static after deployment, even though software development is a dynamic, feedback-rich process in which repositories evolve, dependencies change, tests fail, and repair attempts leave reusable experience. This tension has motivated a growing body of work on self-evolving coding agents, where the agent improves its future behavior by persistently updating its framework, memory, skills and tools, components, workflow and topology, or environment and context from prior coding interactions. In this survey, we provide a structured synthesis of this emerging area. We first define the concept of self-evolving coding agents and distinguish it from conventional coding agents and general self-evolving agents. We then develop a taxonomy centered on the targets of evolution, complemented by two orthogonal perspectives: when evolution occurs and which code-specific signals drive it. We further examine the benchmarks used to measure the effect of evolution and related coding products. Across the literature, we find that executable feedback, repository-level context, and coding trajectories make software engineering a natural domain for agent self-evolution, but also introduce challenges in feedback reliability, benchmark overfitting, reversibility, system complexity, safety, cost, and generalization. By organizing existing work around these dimensions, this survey aims to clarify the conceptual boundaries of self-evolving coding agents and provide a foundation for designing more adaptive, reliable, and software-aware agentic systems.
+    </details>
+
+🔹 [Self-Improvements in Modern Agentic Systems: A Survey](https://arxiv.org/abs/2607.13104)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2607.13104)
+- 💻 **Official Code:** [Awesome-Self-Improving-Agents](https://github.com/selfimproving-agent/Awesome-Self-Improving-Agents)
+- 👤 **Authors:** Zhe Ren, Yimeng Chen, Dandan Guo, Guowei Rong, Tonghui Li, R. B. Xiong, Qingfeng Lan, Wenyi Wang, Li Nanbo, Yibo Yang, Mingchen Zhuge, Jürgen Schmidhuber
+- 🗓️ **Date:** 2026-07-14
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Survey that models an agent as a foundation model plus a scaffold of prompts, memory, tools, and control logic, and organizes self-improvement by what is updated and which signals drive the change.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Self-improving autonomous agents are moving from research prototypes to deployed systems. The primary goal is controllable evolution, or adaptation, from experience with minimal or even no human input. This survey frames modern self-improving agents as adaptive systems that convert experience into accumulated capability gains. We offer a system-level framework that represents a modern agent as a configuration coupling a foundation model with an operational scaffold of prompts, memory, tools, and control logic. Within this framework, self-improvement is formalized as a self-induced update operator that obtains and commits updates to model parameters or scaffold components. We organize prior work by update target and by the signals that drive change, then review applications and discuss evaluation, before closing with open problems and future directions. For convenience, we track technical updates on this https URL.
+    </details>
+
+🔹 [Recursive Self-Improvement in AI: From Bounded Self-Refinement to Autonomous Research Loops](https://arxiv.org/abs/2607.07663)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2607.07663)
+- 👤 **Authors:** Mingguang Chen, Licheng Wang, Bo Qu
+- 🗓️ **Date:** 2026-07-08
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Survey of 1,250 papers that sorts self-improvement by what improves and how closed the loop is; demonstrated self-improvement tracks the strength of the verification signal, from formal verifiers to self-assessment.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    AI systems increasingly participate in their own improvement: revising their outputs, adapting their harnesses during deployment, training on data they generate, and conducting AI research itself. This literature uses a vocabulary ("self-refine," "self-reward," "self-play," "self-evolve") that conflates fundamentally different ambitions. We survey 1,250 arXiv papers (2024-2026) along two axes: what the system improves -- its behavior in deployment, its policy through training, its evaluator, or the research process itself -- and the degree of loop closure (human-in-the-loop to fully closed). The taxonomy separates bounded self-refinement -- convergent, evaluable, and industrial practice -- from open-ended recursive self-improvement (RSI), which remains bounded by grounding requirements, collapse dynamics, and compute constraints on every measured axis. Its distinctive feature is a dedicated category for self-evaluation: every improvement loop is a claim that some signal can substitute for human judgment. We survey the evaluator design space -- judges, process reward models, verifiers, rubrics, meta-evaluation -- order the signals into a verification hierarchy from formal verifiers (strongest) to intrinsic self-assessment (weakest), and observe that demonstrated self-improvement strength tracks this hierarchy, that its failure modes (self-confirming loops, model and diversity collapse) follow from its violations, and that the "research direction-setting" bottleneck keeping humans in the loop divides into a verification problem the hierarchy indexes and a prior one -- choosing what deserves evaluation at all -- that it does not. We connect the literature to the theory of RSI limits and to the safety and governance questions raised by frontier-lab accounts of closing the loop, and identify governance-grade measurement of self-improvement as the field's most underpopulated niche.
     </details>
 
 🔹 [Test-time Scaling of LLMs: A Survey from A Subproblem Structure Perspective](https://arxiv.org/abs/2511.14772)
@@ -2818,6 +3033,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 🔹 [Sailing AI by the Stars: A Survey of Learning from Rewards in Post-Training and Test-Time Scaling of Large Language Models](https://arxiv.org/abs/2505.02686)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2505.02686)
+- 💻 **Official Code:** [learning-from-rewards-llm-papers](https://github.com/bobxwu/learning-from-rewards-llm-papers)
 - 👤 **Authors:** Xiaobao Wu
 - 🗓️ **Date:** 2025-05-05
 - 📑 **Publisher:** arXiv.org
@@ -2842,6 +3058,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 🔹 [LLM Post-Training: A Deep Dive into Reasoning Large Language Models](https://arxiv.org/abs/2502.21321)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2502.21321)
+- 💻 **Official Code:** [Awesome-LLM-Post-training](https://github.com/mbzuai-oryx/Awesome-LLM-Post-training)
 - 👤 **Authors:** Komal Kumar, Tajamul Ashraf, Omkar Thawakar, R. Anwer, Hisham Cholakkal, Mubarak Shah, Ming-Hsuan Yang, P. Torr, Salman H. Khan, Fahad Shahbaz Khan
 - 🗓️ **Date:** 2025-02-28
 - 📑 **Publisher:** arXiv.org
@@ -2854,6 +3071,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 🔹 [From System 1 to System 2: A Survey of Reasoning Large Language Models](https://arxiv.org/abs/2502.17419)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2502.17419)
+- 💻 **Official Code:** [Awesome-System2-Reasoning-LLM](https://github.com/zzli2022/Awesome-System2-Reasoning-LLM)
 - 👤 **Authors:** Zhongzhi Li, Duzhen Zhang, Ming-Liang Zhang, Jiaxin Zhang, Zengyan Liu, Yuxuan Yao, Haotian Xu, Junhao Zheng, Pei-Jie Wang, Xiuyi Chen, Yingying Zhang, Fei Yin, Jiahua Dong, Zhijiang Guo, Le Song, Cheng-Lin Liu
 - 🗓️ **Date:** 2025-02-24
 - 📑 **Publisher:** arXiv.org
@@ -2886,5 +3104,17 @@ Entries are grouped by topic; within each topic they are listed newest-first.
     <details>
     <summary>Expand</summary>
     One of the most striking findings in modern research on large language models (LLMs) is that scaling up compute during training leads to better results. However, less attention has been given to the benefits of scaling compute during inference. This survey focuses on these inference-time approaches. We explore three areas under a unified mathematical formalism: token-level generation algorithms, meta-generation algorithms, and efficient generation. Token-level generation algorithms, often called decoding algorithms, operate by sampling a single token at a time or constructing a token-level search space and then selecting an output. These methods typically assume access to a language model's logits, next-token distributions, or probability scores. Meta-generation algorithms work on partial or full sequences, incorporating domain knowledge, enabling backtracking, and integrating external information. Efficient generation methods aim to reduce token costs and improve the speed of generation. Our survey unifies perspectives from three research communities: traditional natural language processing, modern LLMs, and machine learning systems.
+    </details>
+
+🔹 [The Agent Loop: A Survey of Control Strategies, Skills, and Harnesses for LLM Agents](https://ssrn.com/abstract=7186738)
+- 💻 **Official Code:** [awesome-agent-loop-papers](https://github.com/js-lee-AI/awesome-agent-loop-papers)
+- 👤 **Authors:** Jungseob Lee, Chanjun Park
+- 🗓️ **Date:** 2026-08
+- 📑 **Publisher:** SSRN
+- 💡 **TL;DR:** Surveys LLM agents through their control loop: loop paradigms, trained loops, termination/verification mechanics, skills, and harnesses, with negative results given equal weight.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Every LLM agent, beneath its framework and its prompts, runs a loop: it observes, decides, acts, and observes again until it stops. This survey takes that agent loop, not the model in isolation, as its unit of analysis, on the argument that the properties practitioners actually care about, cost, reliability, and safety, are decided by the loop rather than by the model alone. We organize the field around control: the loop paradigms that shape reasoning, action, and search; the trained loops that absorb control into model weights through agentic reinforcement learning; the mechanics of termination, verification, context management, and recovery that govern any loop; the skills that externalize the loop's competence into portable, reusable procedure; the harnesses that instantiate it; and the evaluation and safety problems it creates. One thesis runs throughout: the loop is being pulled in two directions at once, internalized into weights and externalized into skills and harnesses. These are not rivals but partially inter-convertible realizations of a single control structure, so the organizing question is not which wins but who owns the loop, and what each choice costs in reliability, transparency, and safety. Throughout, we give documented negative results the same weight as the positive claims: on intrinsic self-correction, on elaborate agents versus simple pipelines, on the reliability cost of longer loops, and on the harness confound in evaluation, supported with small controlled experiments of our own. A continuously updated companion repository, indexing every cited paper by section alongside the open-source artifacts we survey, is available at https://github.com/js-lee-AI/awesome-agent-loop-papers.
     </details>
 
