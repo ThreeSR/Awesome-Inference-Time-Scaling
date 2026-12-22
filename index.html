@@ -779,9 +779,9 @@ pre.bib { margin: 0; position: relative; background: var(--tile); border-radius:
     var byShort = {}; Object.keys(MODULE_INFO).forEach(function (g) { byShort[MODULE_INFO[g][0]] = g; });
     sp("m").forEach(function (m) { if (byShort[m]) S.groups.add(byShort[m]); });
     sp("t").forEach(function (s) { if (D._secGroup[s]) S.sections.add(s); });
-    sp("type").forEach(function (s) { S.types.add(s); });
-    sp("y").forEach(function (s) { S.years.add(s); });
-    sp("v").forEach(function (s) { S.venues.add(s); });
+    sp("type").forEach(function (s) { if (["Method", "Benchmark or analysis", "Survey or position"].indexOf(s) >= 0) S.types.add(s); });
+    sp("y").forEach(function (s) { if (D._yearAll[s]) S.years.add(s); });
+    sp("v").forEach(function (s) { if (D._venueAll[s]) S.venues.add(s); });
     S.code = u.get("code") === "1";
     S.sort = u.get("sort") || "rel";
     setQuery(u.get("q") || "");
