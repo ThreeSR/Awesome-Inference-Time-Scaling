@@ -2374,7 +2374,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2501.19252)
 - 👤 **Authors:** Yuta Oshima, Masahiro Suzuki, Yutaka Matsuo, Hiroki Furuta
 - 🗓️ **Date:** 2025-01-31
-- 📑 **Publisher:** arXiv.org
+- 📑 **Publisher:** arXiv.org; accepted to NeurIPS 2025
 - 💡 **TL;DR:** Beam search over diffusion latents with lookahead reward estimation aligns text-to-video outputs (motion naturalness) without model updates.
 - 📝 **Abstract:** 
     <details>
