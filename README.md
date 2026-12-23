@@ -1754,6 +1754,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 🔹 [Not All Loops Cost the Same: Phase-Dependent Depth for Serving Looped Transformers](https://arxiv.org/abs/2611.07211)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2611.07211)
+- 💻 **Official Code:** [LoopDuet](https://github.com/ZhixuDu/LoopDuet)
 - 👤 **Authors:** Zhixu Du, Yuhan Cheng, Hai "Helen" Li, Yiran Chen
 - 🗓️ **Date:** 2026-11-04
 - 📑 **Publisher:** arXiv.org
