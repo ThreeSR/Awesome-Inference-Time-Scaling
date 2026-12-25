@@ -70,7 +70,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 - ⚡ [Parallel Scaling](#parallel-scaling) (11)
 - 🔄 [Sequential Refinement](#sequential-refinement) (5)
 - ⏱️ [Efficient Test-Time Scaling](#efficient-test-time-scaling) (29)
-- 🧠 [Test-Time Training and RL](#test-time-training-and-rl) (14)
+- 🧠 [Test-Time Training and RL](#test-time-training-and-rl) (15)
 - 🎨 [Generation and Diffusion](#generation-and-diffusion) (11)
 - 🧬 [Domain-Specific Applications](#domain-specific-applications) (19)
 - 📊 [Benchmarks and Analysis](#benchmarks-and-analysis) (26)
@@ -2111,6 +2111,19 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 
 
 ### Test-Time Training and RL
+
+🔹 [Tail-Likelihood Reinforcement Learning](https://arxiv.org/abs/2609.02987)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2609.02987)
+- 💻 **Official Code:** [TailRL](https://github.com/Zanette-Labs/TailRL)
+- 👤 **Authors:** Shrinivas Ramasubramanian, Daman Arora, Fahim Tajwar, Guanning Zeng, Qingyang Wu, Zhongzhu Zhou, Chenfeng Xu, Haiwen Feng, Yuda Song, Aarti Singh, Ruslan Salakhutdinov, J. Andrew Bagnell, Jeff Schneider, Andrea Zanette
+- 🗓️ **Date:** 2026-09-02
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Maximizes the log-probability of beating a random reward threshold instead of mean reward; the gradient is a harmonic mixture of Best-of-k gradients, so the trained policy gains more from extra samples (matches RLOO's best ScreenSpot-Pro pass@k with 128x fewer samples).
+- 📝 **Abstract:** 
+    <details>
+    <summary>Expand</summary>
+    Reinforcement learning typically optimizes average reward. For generative policies, the average can hide an important distinction: two policies can achieve the same mean reward while having very different chances of producing a rare but high-reward rollout. This matters as sampling increases during training and inference, since its benefit depends on retaining probability mass on high-reward outcomes. We propose to optimize this coverage directly. Rather than considering only expected reward, we consider all of its upper tails: for each reward threshold, how likely is the policy to exceed it? This turns a continuous reward into a family of binary success events. We introduce Tail-Likelihood Reinforcement Learning (TailRL), which maximizes the log-probability of exceeding a randomly chosen reward threshold. Its gradient gives more weight to rare, high-reward rollouts and can be interpreted as a mixture of Best-of-k gradients. TailRL requires only a simple modification to the advantage function, making it compatible with existing reinforcement learning pipelines. Across object localization, maze navigation, GUI grounding, and code optimization, TailRL leverages rare high-reward training samples to avoid suboptimal solutions and yields models that benefit more from additional samples at inference time.
+    </details>
 
 🔹 [TEMPO: Scaling Test-time Training for Large Reasoning Models](https://arxiv.org/abs/2604.19295)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2604.19295)
