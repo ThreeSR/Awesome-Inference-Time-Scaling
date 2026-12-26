@@ -73,7 +73,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 - 🧠 [Test-Time Training and RL](#test-time-training-and-rl) (15)
 - 🎨 [Generation and Diffusion](#generation-and-diffusion) (11)
 - 🧬 [Domain-Specific Applications](#domain-specific-applications) (19)
-- 📊 [Benchmarks and Analysis](#benchmarks-and-analysis) (26)
+- 📊 [Benchmarks and Analysis](#benchmarks-and-analysis) (27)
 - 📚 [Surveys and Position](#surveys-and-position) (12)
 
 ### Self-Improvement and RSI
@@ -2666,6 +2666,18 @@ Entries are grouped by topic; within each topic they are listed newest-first.
     </details>
 
 ### Benchmarks and Analysis
+
+🔹 [Ask the LLM Again or Ask Someone Else? How Repeated Failures of Large Language Models Change the Value of Human Review](https://arxiv.org/abs/2612.32959)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2612.32959)
+- 👤 **Authors:** Zihan Chen, Di Mu
+- 🗓️ **Date:** 2026-12-20
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Finds that correlated failures reduce the benefit of repeated sampling; after three wrong GPT-4o answers, a fresh call is correct 7.4% of the time versus 55.9% for a human.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    When a large language model (LLM) gives a wrong answer, the usual fix is to ask it again. Self-consistency, voting and retries rest on repeated calls to one model, often in place of human review. Research on human-AI complementarity shows that a person who is less accurate than an AI can still add value. We ask how much a person adds once the AI has failed. Repeated calls to one model make correlated errors, so a question the model got wrong once is likely to defeat it again. Whether a human in the loop does better depends on why the question is hard: hard for everyone, or hard for this model as it was prompted. We study ChatBench (396 questions answered by 643 people, GPT-4o and Llama-3.1-8B), a wisdom-of-crowds game, and six open models. On a fresh question GPT-4o is right 87.0% of the time and a random person 58.7%. After one wrong GPT-4o answer, another call is right 20.8% of the time and a person 51.1%. After three, the figures are 7.4% and 55.9%. In mathematics another call and a person are tied after one wrong answer (32.7% and 32.4%), and the person leads after three (14.2% and 31.2%). GPT-4o's first failure marks a harder question, but its further failures mark the model. The questions it fails most persistently are easier for people, which no common difficulty scale can produce. After a failure, a second source is worth its accuracy minus its overlap with the failed answer. GPT-4o asked in a different way, with solved examples, checks its own failures about as well as a person; the open models' personas and higher-temperature retries do not. In the game, players shown the same earlier answers as a failed player were worse checks. When a test confirms a failure, changing the second attempt beats repeating it. Without such a test, a retry disagrees with 27.0% of an open model's wrong answers and a person with 82.8%. Average accuracy is a poor guide to the value of human review.
+    </details>
 
 🔹 [RoboRSIBench: Benchmarking Recursive Self-Improvement in Embodied Agents](https://arxiv.org/abs/2612.25122)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2612.25122)
