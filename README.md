@@ -65,7 +65,7 @@ Optional flags: `--code <github-url>` adds an Official Code line, `--publisher-n
 Entries are grouped by topic; within each topic they are listed newest-first.
 
 - 🔁 [Self-Improvement and RSI](#self-improvement-and-rsi) (38)
-- 🤖 [Agentic Test-Time Scaling](#agentic-test-time-scaling) (27)
+- 🤖 [Agentic Test-Time Scaling](#agentic-test-time-scaling) (28)
 - 🌲 [Search and Verifiers](#search-and-verifiers) (36)
 - ⚡ [Parallel Scaling](#parallel-scaling) (11)
 - 🔄 [Sequential Refinement](#sequential-refinement) (5)
@@ -74,7 +74,7 @@ Entries are grouped by topic; within each topic they are listed newest-first.
 - 🎨 [Generation and Diffusion](#generation-and-diffusion) (12)
 - 🧬 [Domain-Specific Applications](#domain-specific-applications) (19)
 - 📊 [Benchmarks and Analysis](#benchmarks-and-analysis) (27)
-- 📚 [Surveys and Position](#surveys-and-position) (12)
+- 📚 [Surveys and Position](#surveys-and-position) (13)
 
 ### Self-Improvement and RSI
 
@@ -574,6 +574,19 @@ Entries are grouped by topic; within each topic they are listed newest-first.
     <details>
     <summary>Expand</summary>
     Language models can propose many plausible trading factors, but an autonomous research system must also allocate its evaluation budget, verify its own evidence, and preserve how each candidate was produced. We present AgonAlpha, an architecture that searches over frozen research artifacts---hypotheses, executable expressions, platform evidence, rationales, and review status---rather than formulas alone. To our knowledge, AgonAlpha is the first alpha-mining system to combine verified artifact search, a fresh-context adversarial reviewer with re-execution and veto authority, and pending-aware parallel budget allocation, together with a complete public evidence trail. Independent deployments on WorldQuant BRAIN produced SPECTACULAR-grade alphas across five users and six model backends, with Fitness reaching 9.50 and Sharpe reaching 3.48, while retaining prompt-to-expression provenance for every submission.
+    </details>
+
+🔹 [Agon: An Autonomous Large-Scale Omnidisciplinary Research System Built on Prompt Economy](https://arxiv.org/abs/2606.24177)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2606.24177)
+- 💻 **Official Code:** [Agon](https://github.com/AutoResearch-Factory/Agon)
+- 👤 **Authors:** Youran Sun, Xingyu Ren, Chugang Yi, Jiaxuan Guo, Kejia Zhang, Jianda Du, Haizhao Yang
+- 🗓️ **Date:** 2026-06-23
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Agon uses reusable loops to reduce human time and increase research output, treating prompt engineering as an engineering discipline. Its 18 roles need only 230.6 KiB of prompts, the smallest prompt footprint among cross-disciplinary autonomous research systems. It has run unchanged in more than ten fields, and its longest unattended run lasted 30 days.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Large language models are making research scalable. We present \textsc{Agon}, a research orchestrator designed to probe the limits of automated research. \textsc{Agon} is built on six design principles: Prompt Economy, Future-Facing, Minimal Prompts, OmniDisciplinary, Massive Parallelism, and Zero-Code. We deployed \textsc{Agon} across domains using only brief topic descriptions as starting points and no human-written code. These deployments demonstrate scalability but also reveal previously unseen classes of failure that are difficult to address through prompt engineering. We organize these failures into a taxonomy along four dimensions: severity, fixability, visibility, and capability locus. Together, these results show that \textsc{Agon} is pushing research towards a new paradigm: machines scale, humans steer. Our code is publicly available at \href{this https URL}{this GitHub repository}.
     </details>
 
 🔹 [Scaling Test-Time Compute for Agentic Coding](https://arxiv.org/abs/2604.16529)
@@ -3031,6 +3044,17 @@ Entries are grouped by topic; within each topic they are listed newest-first.
     <details>
     <summary>Expand</summary>
     Large language models are increasingly embedded in software engineering workflows as coding agents that can inspect repositories, invoke tools, execute tests, debug failures, and generate patches. Yet most existing coding agents remain largely static after deployment, even though software development is a dynamic, feedback-rich process in which repositories evolve, dependencies change, tests fail, and repair attempts leave reusable experience. This tension has motivated a growing body of work on self-evolving coding agents, where the agent improves its future behavior by persistently updating its framework, memory, skills and tools, components, workflow and topology, or environment and context from prior coding interactions. In this survey, we provide a structured synthesis of this emerging area. We first define the concept of self-evolving coding agents and distinguish it from conventional coding agents and general self-evolving agents. We then develop a taxonomy centered on the targets of evolution, complemented by two orthogonal perspectives: when evolution occurs and which code-specific signals drive it. We further examine the benchmarks used to measure the effect of evolution and related coding products. Across the literature, we find that executable feedback, repository-level context, and coding trajectories make software engineering a natural domain for agent self-evolution, but also introduce challenges in feedback reliability, benchmark overfitting, reversibility, system complexity, safety, cost, and generalization. By organizing existing work around these dimensions, this survey aims to clarify the conceptual boundaries of self-evolving coding agents and provide a foundation for designing more adaptive, reliable, and software-aware agentic systems.
+    </details>
+
+🔹 [What's Missing in Autonomous Research? A Systematization of Systems, Benchmarks, and Verification](https://haizhaoyang.github.io/research/autoresearch-survey.html)
+- 👤 **Authors:** Xingyu Ren, Youran Sun, Chugang Yi, Kejia Zhang, Jiaxuan Guo, Jianda Du, Haizhao Yang
+- 🗓️ **Date:** 2026-07-14
+- 📑 **Publisher:** [Research Square](https://doi.org/10.21203/rs.3.rs-10060294/v1)
+- 💡 **TL;DR:** Compares 56 autonomous research systems across seven axes, including loop topology and parallel execution, and examines how these systems verify their results.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Autonomous research has rapidly expanded from isolated research-assistant systems to systems that automate increasingly large portions of scientific workflows. This expansion has made the literature difficult to synthesize, since existing work uses overlapping terminology, addresses different stages of the research process, reports heterogeneous forms of evidence, and evaluates systems using benchmarks that are often not directly comparable. To address this fragmentation, this survey systematizes public work on autonomous research through June 2026. For systems, we organize 56 systems along seven axes, namely loop topology (L), verifier gate scope (G), orchestration mode (O), portfolio parallelism (P), artifact substrate (A), disciplinary coverage (DC), and lifecycle coverage (LC). We also report an Evidence Reliability Grade (R-grade) for each system to record public-evidence strength rather than system capability. For evaluation and verification, we map benchmark targets (reconstruction, optimization, process quality, and soundness) and verifier routes (execution/deployment checks, formal/statistical gates, evidence bundles, and LLM judges). Read together, these axes expose a gap between what systems produce and what they can defend. Most reviewed systems can generate research artifacts, yet few can block a weak result before release. No reviewed public system reaches a full-manuscript release gate (G-paper-full), agent-dispatcher orchestration (O2), a multi-project portfolio (P2), or cross-disciplinary validation in the DC-Evidence column (DC3), and only four gate even selected paper-level claims (G-paper-partial). The resulting field map places each system by both its production and its defensibility, and makes the missing release architecture explicit.
     </details>
 
 🔹 [Self-Improvements in Modern Agentic Systems: A Survey](https://arxiv.org/abs/2607.13104)
